@@ -1,13 +1,17 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { resumeData } from '@/data/resume'
 import { useFocus } from '@/composables/useFocus'
+import { cvHtmlHref } from '@/utils/contact'
 import { scrollToSection } from '@/utils/sections'
 import { formatPhone, socialIcons } from '@/utils/styleMaps'
+import type { Locale } from '@/types'
 import { useCv } from '@/composables/useCv'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const cv = useCv()
+const current = computed(() => locale.value as Locale)
 const { setHovered } = useFocus()
 const { email, phone, socialLinks } = resumeData.personalInfo
 const socials = socialLinks.filter(link => link.url)
@@ -108,5 +112,17 @@ const socials = socialLinks.filter(link => link.url)
         </a>
       </div>
     </div>
+
+    <!-- 3. Button View CV (HTML CV generated from content/cv.md) -->
+    <a
+      :href="cvHtmlHref(current)"
+      target="_blank"
+      rel="noopener"
+      class="relative mt-space-sm w-full py-2 px-space-md rounded-xl bg-linear-to-r from-primary-container to-secondary-container/90 hover:from-primary-blue-dark hover:to-secondary-container text-on-primary-container text-label-md font-semibold shadow-md hover:shadow-[0_0_20px_rgba(37,99,235,0.45)] transition-all inline-flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+    >
+      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+      <span>{{ t('profile.viewCv') }}</span>
+      <span class="material-symbols-outlined text-[15px] opacity-80" aria-hidden="true">open_in_new</span>
+    </a>
   </div>
 </template>

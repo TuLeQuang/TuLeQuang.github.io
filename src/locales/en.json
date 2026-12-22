@@ -28,7 +28,8 @@
   },
   "profile": {
     "viewBuilder": "Explore The Builder track",
-    "viewAnalyst": "Explore The Analyst track"
+    "viewAnalyst": "Explore The Analyst track",
+    "viewCv": "View CV"
   },
   "galaxy": {
     "hint": "Click a node to explore related projects and skills",

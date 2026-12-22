@@ -28,10 +28,14 @@ const cluster = (id: SkillCategory): SkillCluster => {
 <template>
   <section
     id="all-about-me"
-    class="relative w-full bg-linear-to-b from-[#0f172a] via-[#131b2e] to-[#0b1326] flex flex-col items-center justify-center overflow-hidden px-gutter-mobile sm:px-gutter pt-2 md:pt-4 pb-4 md:pb-6 select-none"
+    class="relative w-full bg-linear-to-b from-[#0f172a] via-[#131b2e] to-[#0b1326] flex flex-col items-center justify-center overflow-hidden px-gutter-mobile sm:px-gutter pt-2 md:pt-4 pb-24 md:pb-36 select-none"
   >
     <span id="skill-galaxy" class="absolute -top-20 pointer-events-none" aria-hidden="true" />
     <GalaxyBackground />
+    <div
+      class="galaxy-bottom-fade absolute inset-x-0 bottom-0 h-28 md:h-44 pointer-events-none z-[2]"
+      aria-hidden="true"
+    />
 
     <!-- Mobile: hero → quick profile → BA strengths → compact skill map (Q-M1) -->
     <div v-if="isMobile" class="relative w-full max-w-md flex flex-col z-10">
@@ -77,3 +81,17 @@ const cluster = (id: SkillCategory): SkillCluster => {
     </div>
   </section>
 </template>
+
+<style scoped>
+.galaxy-bottom-fade {
+  background: linear-gradient(
+    to bottom,
+    rgb(11 19 38 / 0) 0%,
+    rgb(30 41 59 / 0.14) 22%,
+    rgb(100 116 139 / 0.34) 44%,
+    rgb(203 213 225 / 0.68) 66%,
+    rgb(241 245 249 / 0.92) 84%,
+    var(--color-content-bg) 100%
+  );
+}
+</style>

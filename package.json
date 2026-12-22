@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "cv:check": "node cv-pipeline/cli.ts check",
-    "cv:json": "node cv-pipeline/cli.ts json"
+    "cv:json": "node cv-pipeline/cli.ts json",
+    "cv:html": "node cv-pipeline/cli.ts html"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",

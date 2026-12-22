@@ -96,7 +96,10 @@ export function readRules(doc: RawDoc): TransformRules {
 
 const year = (month: string): number => Number(month.slice(3))
 const monthIndex = (month: string): number => Number(month.slice(3)) * 12 + Number(month.slice(0, 2))
-const periodBounds = (period: string): [string, string] => period.split(' – ') as [string, string]
+const periodBounds = (period: string): [string, string] => {
+  const ranges = period.split(', ').map(r => r.split(' – '))
+  return [ranges[0]?.[0] ?? '', ranges[ranges.length - 1]?.[1] ?? '']
+}
 
 const deepEqual = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.stringify(b)
 

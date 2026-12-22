@@ -235,6 +235,7 @@ function entries(c: Ctx, v: unknown, path: string, keyPattern: RegExp, hint: str
 // ---------------------------------------------------------------------------
 export const MONTH = /^(0[1-9]|1[0-2])\/\d{4}$/
 export const PERIOD = /^(0[1-9]|1[0-2])\/\d{4} – (0[1-9]|1[0-2])\/\d{4}$/
+export const PROJECT_PERIOD = /^(0[1-9]|1[0-2])\/\d{4} – (0[1-9]|1[0-2])\/\d{4}(, (0[1-9]|1[0-2])\/\d{4} – (0[1-9]|1[0-2])\/\d{4})*$/
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/
 const CAMEL = /^[a-z][a-zA-Z0-9]*$/
 const PASCAL = /^[A-Z][A-Za-z0-9]*$/
@@ -452,7 +453,7 @@ export function validateSource(doc: RawDoc): { source: CvSource; warnings: strin
     return {
       slug: item.key,
       line: item.line,
-      period: str(c, o.period, join(path, 'period'), { pattern: PERIOD, hint: 'must be "MM/YYYY – MM/YYYY" (R-DATE)' }),
+      period: str(c, o.period, join(path, 'period'), { pattern: PROJECT_PERIOD, hint: 'must be "MM/YYYY – MM/YYYY" (or comma-separated ranges) (R-DATE)' }),
       company: str(c, o.company, join(path, 'company')),
       customer: str(c, o.customer, join(path, 'customer')),
       role: str(c, o.role, join(path, 'role')),

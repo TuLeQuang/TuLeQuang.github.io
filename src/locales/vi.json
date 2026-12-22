@@ -28,7 +28,8 @@
   },
   "profile": {
     "viewBuilder": "Xem hành trình The Builder",
-    "viewAnalyst": "Xem hành trình The Analyst"
+    "viewAnalyst": "Xem hành trình The Analyst",
+    "viewCv": "Xem CV"
   },
   "galaxy": {
     "hint": "Click vào một node để xem dự án và kỹ năng liên quan",

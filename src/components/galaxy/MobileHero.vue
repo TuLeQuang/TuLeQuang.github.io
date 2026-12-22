@@ -1,16 +1,20 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { resumeData } from '@/data/resume'
+import { cvHtmlHref } from '@/utils/contact'
 import { baYears, careerYears } from '@/utils/experience'
 import { scrollToSection } from '@/utils/sections'
+import type { Locale } from '@/types'
 import { useCv } from '@/composables/useCv'
 
 /**
  * Mobile "pocket hero" (section ①): who · what · how long · proof · how to reach — in one screen.
  * Desktop keeps ProfileHub inside the orbital Galaxy.
  */
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const cv = useCv()
+const current = computed(() => locale.value as Locale)
 
 /** Same sources as TransitionSection so numbers never drift. */
 const stats = [
@@ -76,6 +80,16 @@ const scrollToStrengths = (): void => {
         <span class="material-symbols-outlined text-[18px]">analytics</span>
         {{ t('hero.ctaAnalyst') }}
       </button>
+      <a
+        :href="cvHtmlHref(current)"
+        target="_blank"
+        rel="noopener"
+        class="col-span-2 min-h-11 rounded-xl bg-surface-container-high/80 border border-primary/40 text-primary-fixed text-label-md font-semibold inline-flex items-center justify-center gap-1.5 hover:bg-surface-container-high transition-colors"
+      >
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+        <span>{{ t('profile.viewCv') }}</span>
+        <span class="material-symbols-outlined text-[15px] opacity-80" aria-hidden="true">open_in_new</span>
+      </a>
     </div>
 
     <span class="mt-space-xl text-label-sm text-on-surface-variant/80 inline-flex flex-col items-center motion-safe:animate-bounce">

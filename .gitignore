@@ -75,6 +75,8 @@ Desktop.ini
 .env.production
 cv_raw/
 design/
+*private_knowledge*
+
 
 # ==========================================
 # Logs

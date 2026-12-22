@@ -46,7 +46,7 @@ cvPdf: cv/LeQuangTu_CV.pdf
 Học vấn (R-FORMAT).
 
 ```yaml
-school: { en: Ha Noi University of Industry (HaUI), vi: Đại học Công nghiệp Hà Nội (HaUI) }
+school: { en: Hanoi University of Industry (HaUI), vi: Đại học Công nghiệp Hà Nội (HaUI) }
 major: { en: Software Engineering, vi: Kỹ thuật phần mềm }
 period: 10/2014 – 05/2018
 gpa: 3.21 / 4
@@ -62,7 +62,7 @@ Nơi làm việc, theo thứ tự thời gian. Bỏ `end` = hiện tại (R-DATE
   start: 02/2018
   end: 04/2022
   role: PHP Developer / Leader
-- { id: cmc, name: CMC Global, start: 05/2022, role: Software Engineer · BA / Pre-sale }
+- { id: cmc, name: CMC Global, start: 05/2022, role: Software Engineer · BA / Pre-sales }
 ```
 
 ## Customers
@@ -121,7 +121,7 @@ roles:
   baDev: { label: BA + Developer, style: gradient }
   leader: { label: Leader, style: green }
   moduleLeader: { label: Module Leader, style: purple }
-  frontendDev: { label: Front-end Developer, style: blue }
+  frontendDev: { label: Frontend Developer, style: blue }
   backendDev: { label: Backend Developer, style: blue }
 deliverables:
   wbs: WBS
@@ -130,7 +130,7 @@ deliverables:
   proposal: Solution Proposal
   useCase: Use Case Spec
   mockup: Mockup
-  frontendCode: { en: Front-end code, vi: Code front-end }
+  frontendCode: { en: Frontend code, vi: Code front-end }
 baDomains: [ AI, Logistics, IoT, Warehouse, AdTech, CRM, HRTech ]
 ```
 
@@ -250,7 +250,7 @@ Mỗi dự án là 1 `### <slug>` (slug không bao giờ đổi — R-ID). Thứ
 ### crm-system
 
 ```yaml
-period: 02/2026 – 03/2026
+period: "02/2026 – 03/2026, 10/2026 – 11/2026"
 company: cmc
 customer: cmcGlobal
 role: ba
@@ -272,9 +272,9 @@ summary:
     cáo phân tích và đồng bộ master data với các hệ thống nội bộ khác.
 responsibilities:
   en:
-    - System analysis & design for 1 phase
-    - Designed wireframes and diagrams
-    - Defined functional requirement documents (WBS, SRS)
+    - Analyzed and designed the system for one project phase
+    - Designed wireframes and system diagrams
+    - Authored functional requirement documents (WBS, SRS)
   vi:
     - Phân tích & thiết kế hệ thống cho 1 giai đoạn
     - Thiết kế wireframe, sơ đồ (diagrams)
@@ -308,9 +308,9 @@ summary:
     ưu hóa lộ trình và hỗ trợ ra quyết định trong quản lý đội xe.
 responsibilities:
   en:
-    - Solution design consulting and co-working with VinFast BA team
-    - Front-end coding (React)
-    - Designed wireframes and functional documents (WBS, SRS)
+    - Solution design consulting and collaborating with VinFast's BA team
+    - Developed frontend features (React)
+    - Designed wireframes and authored functional specifications (WBS, SRS)
   vi:
     - Tư vấn thiết kế giải pháp và hỗ trợ đội ngũ BA của VinFast
     - Lập trình Front-end (React)
@@ -342,9 +342,9 @@ summary:
     tích tuyển dụng.
 responsibilities:
   en:
-    - System analysis & design for 1 phase
-    - Designed wireframes and diagrams
-    - Defined functional requirement documents (WBS, SRS)
+    - Analyzed and designed the system for one project phase
+    - Designed wireframes and system diagrams
+    - Authored functional requirement documents (WBS, SRS)
   vi:
     - Phân tích & thiết kế hệ thống cho 1 giai đoạn
     - Thiết kế wireframe, sơ đồ (diagrams)
@@ -367,17 +367,17 @@ tech: [ PostgreSQL, JavaScript, Vue3, Java, Spring ]
 title: MS Word Add-in AI Agent
 summary:
   en: >-
-    Integrates an AI chatbot into MS Word using LLMs (ChatGPT, Google…) to search, interact with and
-    edit document content through AI.
+    Integrates an AI chatbot into MS Word powered by LLMs (ChatGPT, Gemini, etc.) to search,
+    interact with, and edit document content.
   vi: >-
     Tích hợp chatbot AI vào MS Word, sử dụng các mô hình LLM (ChatGPT, Google…) cho phép tìm kiếm,
     tương tác và chỉnh sửa nội dung tài liệu qua AI.
 responsibilities:
   en:
-    - Analyzed & designed the whole system
+    - Analyzed and designed the end-to-end system
     - Designed wireframes
-    - Wrote functional documents (WBS, SRS)
-    - Took part in pre-sale
+    - Authored functional specifications (WBS, SRS)
+    - Participated in pre-sales consulting
   vi:
     - Phân tích & thiết kế toàn bộ hệ thống
     - Thiết kế wireframe
@@ -407,9 +407,9 @@ summary:
     phù hợp yêu cầu để giảm chi phí vận tải.
 responsibilities:
   en:
-    - Took part in pre-sale
-    - System analysis & design
-    - Designed wireframes, wrote functional documents (WBS, SRS)
+    - Participated in pre-sales consulting
+    - Analyzed and designed the system
+    - Designed wireframes and authored functional specifications (WBS, SRS)
     - Consulted on transport management solutions
   vi:
     - Tham gia pre-sale
@@ -440,10 +440,10 @@ summary:
     báo trong vận hành và quản lý thông tin bảo trì tàu.
 responsibilities:
   en:
-    - System analysis & design
-    - Designed wireframes, wrote documents (WBS, SRS)
-    - Took part in pre-sale
-    - Front-end coding
+    - Analyzed and designed the system
+    - Designed wireframes and authored functional documents (WBS, SRS)
+    - Participated in pre-sales consulting
+    - Developed frontend features
   vi:
     - Phân tích & thiết kế hệ thống
     - Thiết kế wireframe, viết tài liệu (WBS, SRS)
@@ -474,9 +474,9 @@ summary:
     kho.
 responsibilities:
   en:
-    - System analysis & design
+    - Analyzed and designed the system
     - Designed wireframes
-    - Took part in pre-sale
+    - Participated in pre-sales consulting
     - Consulted on warehouse management solutions
   vi:
     - Phân tích & thiết kế hệ thống
@@ -509,11 +509,11 @@ summary:
     realtime.
 responsibilities:
   en:
-    - Plan and assign tasks for the module
-    - Ensure system reliability & performance
-    - Handle incidents and optimize workflows
-    - Analyze bottlenecks
-    - Write documentation and run training
+    - Planned and assigned tasks for the module
+    - Ensured system reliability and performance
+    - Resolved incidents and optimized workflows
+    - Analyzed system bottlenecks
+    - Wrote technical documentation and conducted team training
   vi:
     - Lập kế hoạch và phân task cho module
     - Đảm bảo reliability & performance của hệ thống
@@ -544,7 +544,7 @@ summary:
     & tuyến đường. Cảm biến IoT thu thập vị trí, tốc độ, điều kiện môi trường và truyền về nền tảng
     trung tâm.
 responsibilities:
-  en: [ "Front-end Developer: built the vessel position & route tracking UI on Mapbox" ]
+  en: [ "Frontend Developer: built the real-time vessel position and route tracking UI with Mapbox" ]
   vi:
     - "Front-end Developer: xây dựng giao diện theo dõi vị trí & tuyến đường tàu trên Mapbox"
 ```
@@ -571,9 +571,9 @@ summary:
     (DoubleClick, Atlas, Sizmek…). Hỗ trợ advertiser dùng server riêng để xác thực view, click.
 responsibilities:
   en:
-    - System analysis & design
-    - Backend + frontend coding
-    - Performance optimization and bug fixing
+    - Analyzed and designed the system
+    - Developed both backend and frontend
+    - Optimized performance and fixed bugs
   vi:
     - Phân tích & thiết kế hệ thống
     - Code backend + frontend
@@ -594,17 +594,17 @@ tech: [ PHP, MySQL, Laravel, JavaScript, jQuery ]
 title: Tagmanager
 summary:
   en: >-
-    Tag Management System (TMS) — quickly manage and update measurement codes & code snippets (tags)
-    on websites.
+    Tag Management System (TMS) for quickly managing and updating measurement codes and code
+    snippets (tags) on websites.
   vi: >-
     Tag Management System (TMS) — quản lý và cập nhật nhanh các measurement code & đoạn mã (tag)
     trên website.
 responsibilities:
   en:
-    - System analysis & design
-    - Designed the CoreJS
-    - Backend + frontend coding and optimization
-    - Built APIs to connect with other systems
+    - Analyzed and designed the system
+    - Architected the CoreJS library
+    - Developed and optimized both backend and frontend
+    - Built APIs to integrate with external systems
   vi:
     - Phân tích & thiết kế hệ thống
     - Thiết kế CoreJS
@@ -630,9 +630,9 @@ summary:
   vi: Quản lý toàn bộ template quảng cáo và kiểm thử hiển thị trên các trang web.
 responsibilities:
   en:
-    - System analysis & design
-    - Backend + frontend coding
-    - Optimization and bug fixing
+    - Analyzed and designed the system
+    - Developed both backend and frontend
+    - Optimized performance and fixed bugs
   vi: [ Phân tích & thiết kế hệ thống, Code backend + frontend, Tối ưu và sửa lỗi ]
 ```
 
@@ -661,7 +661,7 @@ Các mốc của 2 hành trình (R-MILESTONE). Thành tựu tự gắn vào mố
   projects: [ adserving-3rd-tracking ]
   title: { en: Led Adserving 3rd-Party Tracking, vi: Leader Adserving 3rd-Party Tracking }
   desc:
-    en: "Designed & coded the whole fullstack system: PHP / Laravel + Vue.js + Redis (team of 3)."
+    en: "Designed & built the fullstack system end-to-end: PHP / Laravel + Vue.js + Redis (team of 3)."
     vi: "Thiết kế & code toàn bộ hệ thống fullstack: PHP / Laravel + Vue.js + Redis (team 3)."
 - id: builder-2020
   year: "2020"
@@ -695,7 +695,7 @@ Các mốc của 2 hành trình (R-MILESTONE). Thành tựu tự gắn vào mố
   projects: [ fleet-digital-twin ]
   title: Frontend & IoT Digital Twin
   desc:
-    en: Developed frontend for EV Fleet Digital Twin system for VinFast (React, Java / Spring).
+    en: Developed the frontend for VinFast's EV Fleet Digital Twin system (React, Java / Spring).
     vi: >-
       Phát triển giao diện hệ thống Digital Twin quản lý đội xe điện cho VinFast (React, Java /
       Spring).
@@ -710,7 +710,7 @@ Các mốc của 2 hành trình (R-MILESTONE). Thành tựu tự gắn vào mố
   projects: [ tagmanager, adserving-3rd-tracking ]
   title: { en: First system analysis, vi: Phân tích hệ thống đầu tiên }
   desc:
-    en: Analyzed & designed Tagmanager and Adserving on my own at Vccorp (AdTech / Web Analytics).
+    en: Independently analyzed & designed Tagmanager and Adserving at Vccorp (AdTech / Web Analytics).
     vi: Tự phân tích & thiết kế Tagmanager và Adserving tại Vccorp (AdTech / Web Analytics).
 - id: analyst-2022
   year: 2022 – 2024
@@ -739,7 +739,8 @@ Các mốc của 2 hành trình (R-MILESTONE). Thành tựu tự gắn vào mố
   title: { en: Multi-domain BA, vi: BA đa domain }
   desc:
     en: >-
-      Transport Management and MS Word AI Agent: analysis & design, functional documents, pre-sale.
+      Transport Management and MS Word AI Agent: analysis & design, functional specifications,
+      pre-sales.
     vi: >-
       Transport Management và MS Word AI Agent: phân tích & thiết kế, tài liệu chức năng, pre-sale.
 - id: analyst-2026
@@ -772,11 +773,11 @@ builder:
     vi: "Vccorp • CMC Global (khách hàng: Samsung, VinFast)"
 analyst:
   subtitle:
-    en: "{n}+ years of requirement analysis, system design & pre-sale consulting"
+    en: "{n}+ years of requirement analysis, system design & pre-sales consulting"
     vi: "{n}+ năm phân tích yêu cầu, thiết kế hệ thống & tư vấn pre-sale"
   meta: EV Fleet Digital Twin • CRM • AI Agents • WMS • Fleet IoT
   domainDesc:
-    en: Analysis & system design across many kinds of business domains.
+    en: Analysis & system design across diverse business domains.
     vi: Phân tích & thiết kế hệ thống cho nhiều dạng nghiệp vụ khác nhau.
 transition:
   quote:
@@ -801,8 +802,8 @@ strengths:
     title: { en: Fluent in both business and tech, vi: Hiểu cả nghiệp vụ lẫn kỹ thuật }
     proof:
       en: >-
-        {n}+ years building software; analysed & designed Tagmanager and Adserving myself since
-        {start}
+        {n}+ years building software; analyzed & designed Tagmanager and Adserving independently
+        since {start}
       vi: "{n}+ năm phát triển phần mềm; tự phân tích & thiết kế Tagmanager, Adserving từ {start}"
   deliverables:
     title: { en: A complete BA deliverable kit, vi: Bộ tài liệu BA đầy đủ }
@@ -812,10 +813,10 @@ strengths:
     kit: [ wbs, srs, useCase, wireframe, mockup, proposal ]
   presale:
     title:
-      en: "Pre-sale: consulting & pitching solutions"
+      en: "Pre-sales: consulting & pitching solutions"
       vi: "Pre-sale: tư vấn & trình bày giải pháp"
     proof:
-      en: Took part in pre-sale on all {n} BA projects at CMC Global
+      en: Participated in pre-sales across all {n} BA projects at CMC Global
       vi: Tham gia pre-sale ở cả {n} dự án BA tại CMC Global
   domains:
     title:
@@ -827,7 +828,7 @@ strengths:
       en: Feasible solutions — I know how systems are built
       vi: Giải pháp khả thi vì hiểu hệ thống
     proof:
-      en: "Fleet Management: business analysis and front-end coding at once"
+      en: "Fleet Management: combined business analysis and frontend development"
       vi: "Fleet Management: vừa phân tích nghiệp vụ vừa code front-end"
     project: fleet-management
   recognized:

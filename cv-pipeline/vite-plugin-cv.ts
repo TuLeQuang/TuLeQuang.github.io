@@ -7,9 +7,11 @@
 import { resolve } from 'node:path'
 import type { Plugin, ViteDevServer } from 'vite'
 import { CV_FILE, RULES_FILE, loadCv } from './index.ts'
+import { renderHtmlCv } from './html-cv.ts'
 
 const VIRTUAL_ID = 'virtual:cv'
 const RESOLVED_ID = `\0${VIRTUAL_ID}`
+const HTML_CV_FILE = 'cv.html'
 
 export default function cvPlugin(): Plugin {
   let root = process.cwd()
@@ -30,6 +32,20 @@ export default function cvPlugin(): Plugin {
         if (mod) devServer.moduleGraph.invalidateModule(mod)
         devServer.ws.send({ type: 'full-reload' })
       })
+
+      // Serve generated HTML CV live at /cv.html in dev mode
+      devServer.middlewares.use((req, res, next) => {
+        const pathname = (req.url ?? '').split('?')[0]
+        if (pathname !== `/${HTML_CV_FILE}`) return next()
+        try {
+          const { data } = loadCv({ root })
+          res.statusCode = 200
+          res.setHeader('Content-Type', 'text/html; charset=utf-8')
+          res.end(renderHtmlCv(data))
+        } catch (error) {
+          next(error)
+        }
+      })
     },
     resolveId(id) {
       return id === VIRTUAL_ID ? RESOLVED_ID : undefined
@@ -41,6 +57,14 @@ export default function cvPlugin(): Plugin {
       this.addWatchFile(files.rules)
       for (const w of warnings) (server?.config.logger ?? console).warn(`[cv] ⚠️  ${w}`)
       return `export default ${JSON.stringify(data)}`
+    },
+    generateBundle() {
+      const { data } = loadCv({ root })
+      this.emitFile({
+        type: 'asset',
+        fileName: HTML_CV_FILE,
+        source: renderHtmlCv(data)
+      })
     }
   }
 }
