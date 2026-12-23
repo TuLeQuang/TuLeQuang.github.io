@@ -10,6 +10,7 @@ import { focusLabel, useCv } from '@/composables/useCv'
 
 const { t } = useI18n()
 const cv = useCv()
+const logoSrc = `${import.meta.env.BASE_URL}favicon.svg`
 const { active } = useScrollSpy()
 const { focus, clear } = useFocus()
 const menuOpen = ref(false)
@@ -45,10 +46,19 @@ const crumbs = computed(() => {
     :class="{ 'max-md:-translate-y-full': hidden && !menuOpen }"
   >
     <div class="h-14 md:h-20 w-full px-gutter-mobile sm:px-gutter lg:px-margin flex items-center justify-between gap-space-sm">
-      <a class="flex items-center gap-space-sm group min-w-0" href="#all-about-me">
-        <span class="text-headline-sm text-on-surface group-hover:text-primary transition-colors tracking-tight truncate">
-          {{ cv.profile.name }}
-        </span>
+      <a
+        class="flex items-center group shrink-0 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        href="#all-about-me"
+        :aria-label="cv.profile.name"
+        :title="cv.profile.name"
+      >
+        <img
+          :src="logoSrc"
+          :alt="cv.profile.name"
+          width="40"
+          height="40"
+          class="w-9 h-9 md:w-10 md:h-10 rounded-xl shadow-sm group-hover:scale-105 group-hover:shadow-[0_0_16px_rgba(180,197,255,0.35)] transition-all duration-200"
+        />
       </a>
 
       <nav class="hidden xl:flex items-center gap-space-lg">

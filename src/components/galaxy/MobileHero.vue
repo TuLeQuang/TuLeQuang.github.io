@@ -15,6 +15,7 @@ import { useCv } from '@/composables/useCv'
 const { t, locale } = useI18n()
 const cv = useCv()
 const current = computed(() => locale.value as Locale)
+const avatarSrc = `${import.meta.env.BASE_URL}avatar.jpg`
 
 /** Same sources as TransitionSection so numbers never drift. */
 const stats = [
@@ -34,8 +35,12 @@ const scrollToStrengths = (): void => {
   <div class="relative z-10 min-h-[calc(100dvh-7.5rem)] flex flex-col items-center justify-center text-center py-space-xl">
     <div class="relative mb-space-md">
       <div class="absolute -inset-3 rounded-full bg-linear-to-tr from-primary-container to-secondary-container opacity-50 blur-xl" aria-hidden="true" />
-      <div class="relative w-[72px] h-[72px] rounded-full bg-linear-to-tr from-primary-blue-dark to-secondary-container flex items-center justify-center text-3xl ring-4 ring-surface-container-high">
-        <span aria-hidden="true">👨‍💻</span>
+      <div class="relative w-[76px] h-[76px] rounded-full bg-linear-to-tr from-primary-blue-dark to-secondary-container p-0.5 ring-4 ring-surface-container-high">
+        <img
+          :src="avatarSrc"
+          :alt="cv.profile.name"
+          class="w-full h-full object-cover object-top rounded-full"
+        />
         <span class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-domain-supplychain flex items-center justify-center text-surface-container-lowest text-[12px] font-bold">✓</span>
       </div>
     </div>
