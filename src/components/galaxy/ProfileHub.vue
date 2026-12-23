@@ -12,6 +12,7 @@ import { useCv } from '@/composables/useCv'
 const { t, locale } = useI18n()
 const cv = useCv()
 const current = computed(() => locale.value as Locale)
+const avatarSrc = `${import.meta.env.BASE_URL}avatar.jpg`
 const { setHovered } = useFocus()
 const { email, phone, socialLinks } = resumeData.personalInfo
 const socials = socialLinks.filter(link => link.url)
@@ -28,10 +29,14 @@ const socials = socialLinks.filter(link => link.url)
     <div class="absolute -inset-1 rounded-2xl bg-linear-to-r from-primary-container via-secondary-container to-primary-container opacity-40 group-hover:opacity-75 blur-xl transition-opacity duration-300 pointer-events-none" />
     <div class="absolute -inset-px rounded-2xl border border-primary/35 group-hover:border-primary/80 animate-pulse pointer-events-none transition-colors duration-300" />
 
-    <!-- 1. Icon và Tên hiển thị inline, giảm font size tên -->
+    <!-- 1. Avatar và Tên hiển thị inline -->
     <div class="relative flex items-center justify-center gap-space-sm mb-space-sm">
-      <div class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-linear-to-tr from-primary-blue-dark to-secondary-container flex items-center justify-center text-xl sm:text-2xl shadow-md ring-2 ring-surface-container-high shrink-0">
-        <span aria-hidden="true">👨‍💻</span>
+      <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-linear-to-tr from-primary-blue-dark to-secondary-container p-0.5 shadow-md ring-2 ring-surface-container-high shrink-0">
+        <img
+          :src="avatarSrc"
+          :alt="cv.profile.name"
+          class="w-full h-full object-cover object-top rounded-full"
+        />
         <span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-domain-supplychain flex items-center justify-center text-surface-container-lowest text-[9px] font-bold">✓</span>
       </div>
       <h1 class="text-headline-md sm:text-headline-lg text-on-surface tracking-tight font-bold">

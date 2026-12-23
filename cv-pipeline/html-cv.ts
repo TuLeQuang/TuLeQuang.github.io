@@ -292,35 +292,38 @@ const renderLocaleBody = (data: CvData, locale: Locale): string => {
     <div class="cv-locale" data-locale="${locale}">
       <!-- Header -->
       <header class="cv-header">
-        <h1 class="cv-name">${escapeHtml(c.profile.name)}</h1>
-        <table class="info-table">
-          <tbody>
-            <tr>
-              <th>${escapeHtml(ui.role)}</th>
-              <td>${escapeHtml(c.profile.role)} → ${escapeHtml(c.profile.targetRole)}</td>
-            </tr>
-            <tr>
-              <th>${escapeHtml(ui.phone)}</th>
-              <td><a href="tel:${escapeHtml(personalInfo.phone.replace(/^0/, '+84'))}">${escapeHtml(formatPhone(personalInfo.phone))}</a></td>
-            </tr>
-            <tr>
-              <th>${escapeHtml(ui.email)}</th>
-              <td><a href="mailto:${escapeHtml(personalInfo.email)}">${escapeHtml(personalInfo.email)}</a></td>
-            </tr>
-            <tr>
-              <th>${escapeHtml(ui.address)}</th>
-              <td>${escapeHtml(c.profile.location)}</td>
-            </tr>
-            <tr>
-              <th>${escapeHtml(ui.portfolio)}</th>
-              <td><a href="${PORTFOLIO_URL}" target="_blank" rel="noopener noreferrer">${PORTFOLIO_URL}</a></td>
-            </tr>
-            <tr>
-              <th>${escapeHtml(ui.website)}</th>
-              <td>${socialsHtml}</td>
-            </tr>
-          </tbody>
-        </table>
+        <img class="cv-avatar" src="./avatar.jpg" alt="${escapeHtml(c.profile.name)}" />
+        <div class="cv-header-info">
+          <h1 class="cv-name">${escapeHtml(c.profile.name)}</h1>
+          <table class="info-table">
+            <tbody>
+              <tr>
+                <th>${escapeHtml(ui.role)}</th>
+                <td>${escapeHtml(c.profile.role)} → ${escapeHtml(c.profile.targetRole)}</td>
+              </tr>
+              <tr>
+                <th>${escapeHtml(ui.phone)}</th>
+                <td><a href="tel:${escapeHtml(personalInfo.phone.replace(/^0/, '+84'))}">${escapeHtml(formatPhone(personalInfo.phone))}</a></td>
+              </tr>
+              <tr>
+                <th>${escapeHtml(ui.email)}</th>
+                <td><a href="mailto:${escapeHtml(personalInfo.email)}">${escapeHtml(personalInfo.email)}</a></td>
+              </tr>
+              <tr>
+                <th>${escapeHtml(ui.address)}</th>
+                <td>${escapeHtml(c.profile.location)}</td>
+              </tr>
+              <tr>
+                <th>${escapeHtml(ui.portfolio)}</th>
+                <td><a href="${PORTFOLIO_URL}" target="_blank" rel="noopener noreferrer">${PORTFOLIO_URL}</a></td>
+              </tr>
+              <tr>
+                <th>${escapeHtml(ui.website)}</th>
+                <td>${socialsHtml}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </header>
 
       <!-- Objective -->
@@ -548,7 +551,24 @@ export function renderHtmlCv(data: CvData): string {
 
     /* Header matching Screenshot 1 */
     .cv-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 28px;
       margin-bottom: 24px;
+    }
+    .cv-avatar {
+      width: 118px;
+      height: 152px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 3px;
+      border: 1px solid #e2e8f0;
+      flex-shrink: 0;
+      display: block;
+    }
+    .cv-header-info {
+      flex: 1;
+      min-width: 0;
     }
     .cv-name {
       margin: 0 0 10px;
@@ -692,6 +712,14 @@ export function renderHtmlCv(data: CvData): string {
         margin: 0;
         padding: 20px 16px;
         box-shadow: none;
+      }
+      .cv-header {
+        flex-direction: column;
+        gap: 14px;
+      }
+      .cv-avatar {
+        width: 96px;
+        height: 124px;
       }
       .two-col-row {
         grid-template-columns: 1fr;

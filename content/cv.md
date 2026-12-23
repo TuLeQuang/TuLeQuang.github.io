@@ -677,11 +677,11 @@ Các mốc của 2 hành trình (R-MILESTONE). Thành tựu tự gắn vào mố
   title: { en: Joined CMC Global, vi: Gia nhập CMC Global }
   desc:
     en: >-
-      Software Engineer: Java / Spring + Vue.js for Samsung Cello; Module Leader (team of 70) from
+      Software Engineer: Java / Spring + Vue.js for Samsung Cello; Module Leader (team of ~12) from
       12/2022.
     vi: >-
       Software Engineer: Java / Spring + Vue.js cho Samsung Cello; từ 12/2022 làm Module Leader
-      (team 70).
+      (team ~12).
 - id: builder-2024
   year: "2024"
   company: cmc
