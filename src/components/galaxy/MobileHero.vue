@@ -89,11 +89,11 @@ const scrollToStrengths = (): void => {
         :href="cvHtmlHref(current)"
         target="_blank"
         rel="noopener"
-        class="col-span-2 min-h-11 rounded-xl bg-surface-container-high/80 border border-primary/40 text-primary-fixed text-label-md font-semibold inline-flex items-center justify-center gap-1.5 hover:bg-surface-container-high transition-colors"
+        class="col-span-2 min-h-12 rounded-xl bg-linear-to-r from-[#2563eb] via-[#4f46e5] to-[#7c3aed] border border-primary/50 text-white text-headline-sm font-bold shadow-[0_0_20px_rgba(79,70,229,0.45)] inline-flex items-center justify-center gap-2 transition-all"
       >
-        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+        <span class="material-symbols-outlined text-[19px]" aria-hidden="true">description</span>
         <span>{{ t('profile.viewCv') }}</span>
-        <span class="material-symbols-outlined text-[15px] opacity-80" aria-hidden="true">open_in_new</span>
+        <span class="material-symbols-outlined text-[16px] opacity-90" aria-hidden="true">open_in_new</span>
       </a>
     </div>
 

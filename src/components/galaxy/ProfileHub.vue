@@ -123,11 +123,11 @@ const socials = socialLinks.filter(link => link.url)
       :href="cvHtmlHref(current)"
       target="_blank"
       rel="noopener"
-      class="relative mt-space-sm w-full py-2 px-space-md rounded-xl bg-linear-to-r from-primary-container to-secondary-container/90 hover:from-primary-blue-dark hover:to-secondary-container text-on-primary-container text-label-md font-semibold shadow-md hover:shadow-[0_0_20px_rgba(37,99,235,0.45)] transition-all inline-flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      class="group/cv relative mt-space-md w-full py-2.5 px-space-lg rounded-xl bg-linear-to-r from-[#2563eb] via-[#4f46e5] to-[#7c3aed] hover:from-[#1d4ed8] hover:via-[#4338ca] hover:to-[#6d28d9] border border-primary/50 hover:border-primary/90 text-white text-body-md font-bold tracking-wide shadow-[0_0_22px_rgba(79,70,229,0.45)] hover:shadow-[0_0_30px_rgba(124,58,237,0.65)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
     >
-      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+      <span class="material-symbols-outlined text-[19px]" aria-hidden="true">description</span>
       <span>{{ t('profile.viewCv') }}</span>
-      <span class="material-symbols-outlined text-[15px] opacity-80" aria-hidden="true">open_in_new</span>
+      <span class="material-symbols-outlined text-[16px] opacity-90 group-hover/cv:translate-x-0.5 transition-transform" aria-hidden="true">open_in_new</span>
     </a>
   </div>
 </template>

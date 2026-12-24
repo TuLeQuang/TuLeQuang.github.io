@@ -2,7 +2,7 @@ import type { ProjectTrack } from '@/types'
 import { baYears, careerYears } from '@/utils/experience'
 
 /** Section anchors (matching English titles of sections). */
-export const SECTION_IDS = ['all-about-me', 'the-builder', 'the-pivot-story', 'the-analyst', 'contact'] as const
+export const SECTION_IDS = ['all-about-me', 'the-builder', 'the-pivot-story', 'the-analyst', 'personal-projects', 'contact'] as const
 export type SectionId = (typeof SECTION_IDS)[number]
 
 /** i18n key of each header link. */
@@ -11,11 +11,12 @@ export const SECTION_NAV_KEYS: Record<SectionId, string> = {
   'the-builder': 'nav.builder',
   'the-pivot-story': 'nav.transition',
   'the-analyst': 'nav.analyst',
+  'personal-projects': 'nav.personalProjects',
   contact: 'nav.contact'
 }
 
 /** Mobile reading order: BA-first (Q-M3). Desktop keeps SECTION_IDS order. */
-export const MOBILE_SECTION_ORDER: SectionId[] = ['all-about-me', 'the-analyst', 'the-pivot-story', 'the-builder', 'contact']
+export const MOBILE_SECTION_ORDER: SectionId[] = ['all-about-me', 'the-analyst', 'the-pivot-story', 'the-builder', 'personal-projects', 'contact']
 
 /** Interpolation params of a nav label ("The Builder ({n}+ yrs Dev)"). */
 export const navParams = (id: SectionId): Record<string, number> => {

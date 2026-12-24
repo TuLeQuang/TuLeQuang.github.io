@@ -5,7 +5,7 @@
  *
  * Served live at `/cv.html` in dev mode and emitted as `dist/cv.html` at build time by `vite-plugin-cv.ts`.
  */
-import type { CvContent, CvData, Locale, Project, Skill, SkillCategory } from '../src/types/index.ts'
+import type { CvContent, CvData, Locale, PersonalProject, Project, Skill, SkillCategory } from '../src/types/index.ts'
 
 const PORTFOLIO_URL = 'https://tulequang.github.io/'
 
@@ -45,6 +45,9 @@ interface Labels {
   knowledgeAndBa: string
   deliverableKitLabel: string
   projectsTitle: string
+  personalProjectsTitle: string
+  link: string
+  keyHighlights: string
   customer: string
   description: string
   teamSize: string
@@ -80,6 +83,9 @@ const UI_LABELS: Record<Locale, Labels> = {
     knowledgeAndBa: 'Phân tích nghiệp vụ & Kiến thức',
     deliverableKitLabel: 'Bộ tài liệu BA:',
     projectsTitle: 'DỰ ÁN',
+    personalProjectsTitle: 'DỰ ÁN CÁ NHÂN',
+    link: 'Liên kết',
+    keyHighlights: 'Điểm nổi bật',
     customer: 'Khách hàng',
     description: 'Mô tả',
     teamSize: 'Quy mô nhóm',
@@ -118,6 +124,9 @@ const UI_LABELS: Record<Locale, Labels> = {
     knowledgeAndBa: 'Business Analysis & Knowledge',
     deliverableKitLabel: 'BA Deliverables:',
     projectsTitle: 'PROJECTS',
+    personalProjectsTitle: 'PERSONAL PROJECTS',
+    link: 'Website',
+    keyHighlights: 'Key highlights',
     customer: 'Customer',
     description: 'Description',
     teamSize: 'Team size',
@@ -183,6 +192,43 @@ const renderProjectTable = (project: Project, c: CvContent, ui: Labels, data: Cv
           </tr>`
               : ''
           }
+          <tr>
+            <th>${escapeHtml(ui.technologiesUsed)}</th>
+            <td>${escapeHtml(techText)}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>`
+}
+
+const renderPersonalProjectTable = (project: PersonalProject, c: CvContent, ui: Labels): string => {
+  const pc = c.personalProjects[project.slug]
+  if (!pc) return ''
+  const highlightsHtml = pc.highlights.map(item => `<div>- ${escapeHtml(item)}</div>`).join('')
+  const techText = project.technologies.length ? `- ${project.technologies.join(', ')}` : ''
+
+  return `
+    <div class="project-block">
+      <div class="project-title">${escapeHtml(pc.title)} — ${escapeHtml(pc.tagline)}</div>
+      <div class="project-period">(${escapeHtml(project.period)})</div>
+      <table class="project-table">
+        <tbody>
+          <tr>
+            <th>${escapeHtml(ui.link)}</th>
+            <td><a href="${escapeHtml(project.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(project.url)}</a></td>
+          </tr>
+          <tr>
+            <th>${escapeHtml(ui.myPosition)}</th>
+            <td>${escapeHtml(pc.role)}</td>
+          </tr>
+          <tr>
+            <th>${escapeHtml(ui.description)}</th>
+            <td>${escapeHtml(pc.summary)}</td>
+          </tr>
+          <tr>
+            <th>${escapeHtml(ui.keyHighlights)}</th>
+            <td>${highlightsHtml}</td>
+          </tr>
           <tr>
             <th>${escapeHtml(ui.technologiesUsed)}</th>
             <td>${escapeHtml(techText)}</td>
@@ -287,6 +333,9 @@ const renderLocaleBody = (data: CvData, locale: Locale): string => {
     .join('')
 
   const projectsHtml = projects.map(p => renderProjectTable(p, c, ui, data)).join('')
+  const personalProjectsHtml = (data.resume.personalProjects ?? [])
+    .map(p => renderPersonalProjectTable(p, c, ui))
+    .join('')
 
   return `
     <div class="cv-locale" data-locale="${locale}">
@@ -369,6 +418,16 @@ const renderLocaleBody = (data: CvData, locale: Locale): string => {
         <h2 class="section-heading">${escapeHtml(ui.projectsTitle)}</h2>
         ${projectsHtml}
       </section>
+
+      ${
+        personalProjectsHtml
+          ? `<!-- Personal Projects -->
+      <section class="cv-section">
+        <h2 class="section-heading">${escapeHtml(ui.personalProjectsTitle)}</h2>
+        ${personalProjectsHtml}
+      </section>`
+          : ''
+      }
     </div>`
 }
 

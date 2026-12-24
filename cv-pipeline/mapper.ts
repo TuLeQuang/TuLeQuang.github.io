@@ -93,6 +93,12 @@ export function toCvData(src: CvSource): CvData {
     })),
     achievements,
     projects,
+    personalProjects: src.personalProjects.map(p => ({
+      slug: p.slug,
+      period: p.period,
+      url: p.url,
+      technologies: p.tech
+    })),
     builderTimeline: milestones(src.timeline.builder),
     analystTimeline: milestones(src.timeline.analyst),
     galaxyConnections: Object.entries(src.skills.connections).map(([id, c]) => ({ id, from: c.from, to: c.to })),
@@ -143,6 +149,12 @@ function localize(src: CvSource, locale: Locale): CvContent {
     achievements: Object.fromEntries(src.achievements.map(a => [a.id, t(a.title)])),
     projects: Object.fromEntries(
       src.projects.map(p => [p.slug, { title: t(p.title), summary: t(p.summary), responsibilities: tl(p.responsibilities) }])
+    ),
+    personalProjects: Object.fromEntries(
+      src.personalProjects.map(p => [
+        p.slug,
+        { title: t(p.title), tagline: t(p.tagline), role: t(p.role), summary: t(p.summary), highlights: tl(p.highlights) }
+      ])
     ),
     milestones: Object.fromEntries(
       [...src.timeline.builder, ...src.timeline.analyst].map(m => [m.id, { title: t(m.title), desc: t(m.desc) }])
