@@ -12,6 +12,7 @@
     "builder": "The Builder ({n}+ năm Dev)",
     "transition": "The Pivot Story",
     "analyst": "The Analyst ({n}+ năm BA)",
+    "personalProjects": "Dự án cá nhân",
     "contact": "Liên hệ",
     "cta": "Liên hệ",
     "builderShort": "The Builder",
@@ -136,5 +137,13 @@
   "sheet": {
     "close": "Đóng",
     "dragHint": "Kéo xuống để đóng"
+  },
+  "personalProjects": {
+    "eyebrow": "DỰ ÁN CÁ NHÂN",
+    "title": "🚀 Personal Projects",
+    "subtitle": "Sản phẩm tự nghiên cứu, thiết kế và xây dựng độc lập nhằm giải quyết các bài toán thực tế.",
+    "badge": "Personal Project",
+    "highlights": "Điểm nổi bật",
+    "visit": "Xem sản phẩm"
   }
 }

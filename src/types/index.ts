@@ -112,6 +112,13 @@ export interface Project {
   achievementId?: string
 }
 
+export interface PersonalProject {
+  slug: string
+  period: string
+  url: string
+  technologies: string[]
+}
+
 // ===== Timeline =====
 /** Title / description live in CV content: milestones.<id>.* */
 export interface TimelineMilestone {
@@ -162,6 +169,7 @@ export interface ResumeData {
   skillClusters: SkillCluster[]
   achievements: Achievement[]
   projects: Project[]
+  personalProjects: PersonalProject[]
   builderTimeline: TimelineMilestone[]
   analystTimeline: TimelineMilestone[]
   galaxyConnections: GalaxyConnection[]
@@ -197,6 +205,14 @@ export interface ProjectContent {
   responsibilities: string[]
 }
 
+export interface PersonalProjectContent {
+  title: string
+  tagline: string
+  role: string
+  summary: string
+  highlights: string[]
+}
+
 export interface StrengthContent {
   title: string
   proof: string
@@ -213,6 +229,7 @@ export interface CvContent {
   deliverables: Record<DeliverableCode, string>
   achievements: Record<string, string>
   projects: Record<string, ProjectContent>
+  personalProjects: Record<string, PersonalProjectContent>
   milestones: Record<string, { title: string; desc: string }>
   clusters: Record<SkillCategory, { label: string; tier: string; desc: string }>
   connections: Record<string, string>

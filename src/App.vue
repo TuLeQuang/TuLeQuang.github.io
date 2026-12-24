@@ -8,6 +8,7 @@ import GalaxySection from '@/components/sections/GalaxySection.vue'
 import BuilderSection from '@/components/sections/BuilderSection.vue'
 import TransitionSection from '@/components/sections/TransitionSection.vue'
 import AnalystSection from '@/components/sections/AnalystSection.vue'
+import PersonalProjectsSection from '@/components/sections/PersonalProjectsSection.vue'
 import ContactSection from '@/components/sections/ContactSection.vue'
 import ProjectSheet from '@/components/timeline/ProjectSheet.vue'
 </script>
@@ -21,7 +22,8 @@ import ProjectSheet from '@/components/timeline/ProjectSheet.vue'
       <BuilderSection class="max-md:order-4" />
       <TransitionSection class="max-md:order-3" />
       <AnalystSection class="max-md:order-2" />
-      <ContactSection class="max-md:order-5" />
+      <PersonalProjectsSection class="max-md:order-5" />
+      <ContactSection class="max-md:order-6" />
     </div>
   </main>
   <!-- Mobile: leave room for the fixed bottom nav (h-16 + safe area) -->

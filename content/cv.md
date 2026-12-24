@@ -636,6 +636,47 @@ responsibilities:
   vi: [ Phân tích & thiết kế hệ thống, Code backend + frontend, Tối ưu và sửa lỗi ]
 ```
 
+## PersonalProjects
+
+Dự án cá nhân tự thiết kế và xây dựng độc lập.
+
+### srs-platform
+
+```yaml
+period: 02/2026 – 11/2026
+url: https://lqtu.stream/
+role:
+  en: Creator · BA & Fullstack Engineer
+  vi: Tác giả · BA & Fullstack Engineer
+tech: [ Node.js, Python, AI Agents ]
+title: SRS Platform
+tagline:
+  en: AI-Powered SRS Management Suite for Business Analysts
+  vi: Nền tảng quản trị SRS tích hợp AI dành cho Business Analyst
+summary:
+  en: >-
+    Self-built 100% offline SRS management platform enabling Business Analysts to collaborate with
+    AI Agents (Cursor, Claude Code, Codex, Antigravity) using customizable BABOK-grade AI Skills.
+    Automates 2-way requirement impact tracing, 3-way SRS ↔ ERD ↔ UI parity checks, ~90% AI token
+    cost optimization, and single-source multi-format publishing.
+  vi: >-
+    Nền tảng quản trị SRS vận hành 100% offline tự xây dựng, cho phép Business Analyst làm việc cùng
+    AI Agent (Cursor, Claude Code, Codex, Antigravity) thông qua bộ AI Skills chuẩn BABOK tùy biến.
+    Tự động hóa truy vết tác động yêu cầu 2 chiều, đồng bộ 3 chiều SRS ↔ ERD ↔ UI, tối ưu ~90% chi
+    phí token AI và xuất tài liệu đa định dạng từ 1 nguồn duy nhất.
+highlights:
+  en:
+    - Architected a 3-layer workflow (BA → AI Agent + Custom BABOK Skills → Automated Verification Engine) running 100% offline on macOS, Windows, and Linux
+    - Built 2-way requirement dependency scanning (Impact Map) and 3-way SRS ↔ ERD ↔ UI Mockup parity validation before handoff
+    - Implemented smart context filtering to cut ~90% AI token consumption and prevent hallucinations on 200+ page specifications
+    - Built single-source multi-format publishing for Client Word, Offline Web Portal, QA Excel RTM, and Sprint Delta reports
+  vi:
+    - Thiết kế kiến trúc 3 lớp (BA → AI Agent + Custom BABOK Skills → Hệ thống kiểm định tự động) chạy 100% offline trên macOS, Windows và Linux
+    - Xây dựng cơ chế quét phụ thuộc yêu cầu 2 chiều (Impact Map) và kiểm tra đồng bộ 3 chiều SRS ↔ ERD ↔ UI Mockup trước khi bàn giao
+    - Tối ưu lọc ngữ cảnh thông minh giúp tiết kiệm ~90% chi phí token AI và hạn chế hallucination trên tài liệu SRS 200+ trang
+    - "Xây dựng bộ xuất đa định dạng từ 1 nguồn duy nhất: Word cho khách hàng, Web Portal offline, Excel RTM cho QA và Sprint Delta"
+```
+
 ## Timeline
 
 Các mốc của 2 hành trình (R-MILESTONE). Thành tựu tự gắn vào mốc qua `Achievements › milestone`.

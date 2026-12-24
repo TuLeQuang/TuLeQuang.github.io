@@ -12,6 +12,7 @@
     "builder": "The Builder (Dev {n}+ yrs)",
     "transition": "The Pivot Story",
     "analyst": "The Analyst (BA {n}+ yrs)",
+    "personalProjects": "Personal Projects",
     "contact": "Contact",
     "cta": "Contact",
     "builderShort": "The Builder",
@@ -136,5 +137,13 @@
   "sheet": {
     "close": "Close",
     "dragHint": "Drag down to close"
+  },
+  "personalProjects": {
+    "eyebrow": "PERSONAL PROJECT",
+    "title": "🚀 Personal Projects",
+    "subtitle": "Independent products designed and built end-to-end to solve real-world workflow challenges.",
+    "badge": "Personal Project",
+    "highlights": "Key Highlights",
+    "visit": "Visit Website"
   }
 }

@@ -72,6 +72,18 @@ export interface SourceProject {
   summary: Text
   responsibilities: TextList
 }
+export interface SourcePersonalProject {
+  slug: string
+  line: number
+  period: string
+  url: string
+  role: Text
+  tech: string[]
+  title: Text
+  tagline: Text
+  summary: Text
+  highlights: TextList
+}
 export interface SourceMilestone { id: string; year: string; company: string; projects?: string[]; title: Text; desc: Text }
 export interface SourceNarrative {
   builder: { subtitle: Text; meta: Text }
@@ -91,12 +103,13 @@ export interface CvSource {
   skills: SourceSkills
   achievements: SourceAchievement[]
   projects: SourceProject[]
+  personalProjects: SourcePersonalProject[]
   timeline: { builder: SourceMilestone[]; analyst: SourceMilestone[] }
   narrative: SourceNarrative
 }
 
 export const SECTIONS = [
-  'Profile', 'Education', 'Companies', 'Customers', 'Dictionaries', 'Skills', 'Achievements', 'Projects', 'Timeline', 'Narrative'
+  'Profile', 'Education', 'Companies', 'Customers', 'Dictionaries', 'Skills', 'Achievements', 'Projects', 'PersonalProjects', 'Timeline', 'Narrative'
 ] as const
 
 // ---------------------------------------------------------------------------
@@ -469,6 +482,27 @@ export function validateSource(doc: RawDoc): { source: CvSource; warnings: strin
     }
   })
 
+  // ----- PersonalProjects (optional section: ### <slug>)
+  const pps = doc.sections['PersonalProjects']
+  if (pps && pps.value !== undefined) c.error(where(pps, file), 'personal projects must be written as "### <slug>" sub-sections')
+  const personalProjects: SourcePersonalProject[] = (pps?.items ?? []).map(item => {
+    const path = `PersonalProjects › ${item.key} (${file}:${item.line})`
+    if (!SLUG.test(item.key)) c.error(path, 'slug must be kebab-case (R-ID)')
+    const o = obj(c, item.value, path, ['period', 'url', 'role', 'tech', 'title', 'tagline', 'summary', 'highlights'])
+    return {
+      slug: item.key,
+      line: item.line,
+      period: str(c, o.period, join(path, 'period'), { pattern: PROJECT_PERIOD, hint: 'must be "MM/YYYY – MM/YYYY" (or comma-separated ranges) (R-DATE)' }),
+      url: str(c, o.url, join(path, 'url'), { pattern: /^https?:\/\//, hint: 'must start with http(s)://' }),
+      role: text(c, o.role, join(path, 'role')),
+      tech: strList(c, o.tech, join(path, 'tech')),
+      title: text(c, o.title, join(path, 'title')),
+      tagline: text(c, o.tagline, join(path, 'tagline')),
+      summary: text(c, o.summary, join(path, 'summary')),
+      highlights: textList(c, o.highlights, join(path, 'highlights'))
+    }
+  })
+
   // ----- Timeline (### builder, ### analyst)
   const tl = section('Timeline')
   const milestones = (track: ProjectTrack): SourceMilestone[] => {
@@ -539,7 +573,7 @@ export function validateSource(doc: RawDoc): { source: CvSource; warnings: strin
   return {
     source: {
       schemaVersion: doc.frontMatter.schemaVersion as number,
-      profile, education, companies, customers, dictionaries, skills, achievements, projects, timeline, narrative
+      profile, education, companies, customers, dictionaries, skills, achievements, projects, personalProjects, timeline, narrative
     },
     warnings: c.warnings
   }

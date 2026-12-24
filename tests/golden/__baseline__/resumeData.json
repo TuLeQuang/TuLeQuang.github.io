@@ -220,6 +220,18 @@
       }
     ]
   },
+  "personalProjects": [
+    {
+      "period": "02/2026 – 11/2026",
+      "slug": "srs-platform",
+      "technologies": [
+        "Node.js",
+        "Python",
+        "AI Agents"
+      ],
+      "url": "https://lqtu.stream/"
+    }
+  ],
   "projects": [
     {
       "company": "CMC Global",
