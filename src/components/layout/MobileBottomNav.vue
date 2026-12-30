@@ -11,6 +11,7 @@ const tabs: { id: SectionId; icon: string; key: string }[] = [
   { id: 'all-about-me', icon: 'person', key: 'mobileNav.profile' },
   { id: 'the-analyst', icon: 'analytics', key: 'mobileNav.analyst' },
   { id: 'the-builder', icon: 'terminal', key: 'mobileNav.builder' },
+  { id: 'personal-projects', icon: 'rocket_launch', key: 'mobileNav.personalProjects' },
   { id: 'contact', icon: 'mail', key: 'mobileNav.contact' }
 ]
 </script>
@@ -20,7 +21,7 @@ const tabs: { id: SectionId; icon: string; key: string }[] = [
     class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-surface-container-lowest/90 backdrop-blur-xl border-t border-outline-variant/30 pb-[env(safe-area-inset-bottom)]"
     :aria-label="t('mobileNav.menuTitle')"
   >
-    <div class="h-16 grid grid-cols-4">
+    <div class="h-16 grid grid-cols-5">
       <button
         v-for="tab in tabs"
         :key="tab.id"
