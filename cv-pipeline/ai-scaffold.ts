@@ -17,6 +17,7 @@ export const PRIVATE_KNOWLEDGE_PATH = 'design/ai_chat/private_knowledge.yaml'
 
 export interface ScaffoldResult {
   addedProjects: string[]
+  addedPersonalProjects: string[]
   addedAchievements: string[]
   filePath: string
   skipped?: boolean
@@ -27,13 +28,14 @@ export function scaffoldAiKnowledge(source: CvSource, root = process.cwd()): Sca
 
   // Skip if file doesn't exist (e.g. on CI / GitHub Actions where design/ is gitignored)
   if (!existsSync(filePath)) {
-    return { addedProjects: [], addedAchievements: [], filePath, skipped: true }
+    return { addedProjects: [], addedPersonalProjects: [], addedAchievements: [], filePath, skipped: true }
   }
 
   const rawYaml = readFileSync(filePath, 'utf8')
   const doc = parseDocument(rawYaml)
 
   const addedProjects: string[] = []
+  const addedPersonalProjects: string[] = []
   const addedAchievements: string[] = []
 
   // 1. Ensure projects section exists
@@ -65,6 +67,34 @@ export function scaffoldAiKnowledge(source: CvSource, root = process.cwd()): Sca
     }
   }
 
+  // 1b. Ensure personal_projects section exists when cv.md has PersonalProjects
+  if (source.personalProjects.length > 0) {
+    if (!doc.has('personal_projects')) {
+      doc.set('personal_projects', {})
+    }
+    for (const p of source.personalProjects) {
+      if (!doc.hasIn(['personal_projects', p.slug])) {
+        const titleVi = p.title.vi ?? p.title.en
+        const taglineVi = p.tagline.vi ?? p.tagline.en
+        const roleVi = p.role.vi ?? p.role.en
+        const summaryVi = p.summary.vi ?? p.summary.en
+        doc.setIn(['personal_projects', p.slug], {
+          cv_id: p.slug,
+          title: `${titleVi} — ${taglineVi}`,
+          period: p.period,
+          url: p.url,
+          role_in_cv: roleVi,
+          tech_stack: p.tech.join(', '),
+          facts_from_cv: summaryVi,
+          hardest_bottlenecks: '[CẦN ĐIỀN] Lý do xây dựng và bài toán khó nhất gặp phải trong dự án cá nhân này là gì?',
+          tu_solutions: '[CẦN ĐIỀN] Bạn đã thiết kế và giải quyết bài toán đó như thế nào?',
+          transition_highlight: '[CẦN ĐIỀN] Sản phẩm này thể hiện lợi thế gì của bạn?'
+        })
+        addedPersonalProjects.push(p.slug)
+      }
+    }
+  }
+
   // 2. Ensure achievements section exists
   if (!doc.has('achievements')) {
     doc.set('achievements', {})
@@ -85,9 +115,9 @@ export function scaffoldAiKnowledge(source: CvSource, root = process.cwd()): Sca
   }
 
   // 3. Write back preserving all formatting and comments
-  if (addedProjects.length > 0 || addedAchievements.length > 0) {
+  if (addedProjects.length > 0 || addedPersonalProjects.length > 0 || addedAchievements.length > 0) {
     writeFileSync(filePath, doc.toString(), 'utf8')
   }
 
-  return { addedProjects, addedAchievements, filePath }
+  return { addedProjects, addedPersonalProjects, addedAchievements, filePath }
 }

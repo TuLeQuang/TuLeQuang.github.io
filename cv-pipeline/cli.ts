@@ -29,9 +29,12 @@ try {
 
     // Tự động kiểm tra và scaffold template cho AI Chat nếu có dự án / thành tựu mới
     const scaffold = scaffoldAiKnowledge(source)
-    if (scaffold.addedProjects.length > 0 || scaffold.addedAchievements.length > 0) {
+    if (scaffold.addedProjects.length > 0 || scaffold.addedPersonalProjects.length > 0 || scaffold.addedAchievements.length > 0) {
       if (scaffold.addedProjects.length > 0) {
         console.log(`✨ [AI Scaffold] Đã tự động tạo template cho dự án mới: ${scaffold.addedProjects.map(p => `'${p}'`).join(', ')} trong ${scaffold.filePath}`)
+      }
+      if (scaffold.addedPersonalProjects.length > 0) {
+        console.log(`✨ [AI Scaffold] Đã tự động tạo template cho dự án cá nhân mới: ${scaffold.addedPersonalProjects.map(p => `'${p}'`).join(', ')} trong ${scaffold.filePath}`)
       }
       if (scaffold.addedAchievements.length > 0) {
         console.log(`✨ [AI Scaffold] Đã tự động tạo template cho thành tựu mới: ${scaffold.addedAchievements.map(a => `'${a}'`).join(', ')} trong ${scaffold.filePath}`)

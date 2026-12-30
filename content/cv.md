@@ -644,7 +644,7 @@ Dự án cá nhân tự thiết kế và xây dựng độc lập.
 
 ```yaml
 period: 02/2026 – 11/2026
-url: https://lqtu.stream/
+url: https://srs-platform.lqtu.stream/
 role:
   en: Creator · BA & Fullstack Engineer
   vi: Tác giả · BA & Fullstack Engineer
