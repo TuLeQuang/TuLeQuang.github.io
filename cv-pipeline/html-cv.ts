@@ -851,8 +851,8 @@ export function renderHtmlCv(data: CvData): string {
       gap: 3px;
     }
     .snapshot-val {
-      font-family: var(--font-sans);
-      font-size: 22px;
+      font-family: var(--font-display);
+      font-size: 20px;
       font-weight: 700;
       line-height: 1.1;
       letter-spacing: -0.02em;
@@ -1291,7 +1291,7 @@ export function renderHtmlCv(data: CvData): string {
         width: 88px;
         height: 110px;
       }
-      .cv-name { font-size: 26px; }
+      .cv-name { font-size: 22px; }
       .contact-item {
         flex: 0 0 100%;
         max-width: 100%;
@@ -1365,8 +1365,8 @@ export function renderHtmlCv(data: CvData): string {
         border: 0;
         box-shadow: none;
       }
-      .cv-name { font-size: 26px; }
-      .section-heading { font-size: 15px; }
+      .cv-name { font-size: 23px; }
+      .section-heading { font-size: 14.5px; }
       a { text-decoration: none !important; border-bottom: none !important; }
     }
   </style>
