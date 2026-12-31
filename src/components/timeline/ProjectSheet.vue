@@ -10,7 +10,6 @@ import { customerOf } from '@/utils/customers'
 import { roleStyles } from '@/utils/styleMaps'
 import { useCv } from '@/composables/useCv'
 
-/** Mobile project details. One instance in App.vue, driven by useProjectSheet(). */
 const { t } = useI18n()
 const cv = useCv()
 const { current, closeProject } = useProjectSheet()
@@ -28,59 +27,60 @@ const owner = computed(() => {
   return customer.keyClient ? t('card.clientOf', { customer: customer.name, company: customer.company }) : customer.name
 })
 const responsibilities = computed(() =>
-  project.value
-    ? cv.value.projects[project.value.slug]?.responsibilities ?? []
-    : []
+  project.value ? cv.value.projects[project.value.slug]?.responsibilities ?? [] : []
 )
-const heading = 'text-label-sm text-text-muted uppercase tracking-wider block mb-1'
+const heading = 'font-mono-label text-[11px] text-ink-muted uppercase tracking-wider block mb-2'
 </script>
 
 <template>
   <BottomSheet :open="!!project" :label="title" @close="closeProject">
-    <article v-if="project" class="flex flex-col gap-space-md text-text-secondary text-body-md">
-      <header class="flex flex-col gap-space-xs">
-        <div class="flex flex-wrap items-center gap-space-xs">
+    <article v-if="project" class="flex flex-col gap-5 text-ink-secondary text-[14px]">
+      <header class="flex flex-col gap-2 pb-4 border-b border-rule">
+        <div class="flex flex-wrap items-center gap-1.5">
           <DomainBadge :domain="project.domain" />
           <AwardBadge v-if="project.achievementId" :achievement-id="project.achievementId" />
         </div>
-        <h3 class="text-headline-lg text-text-primary">{{ title }}</h3>
-        <div class="flex flex-wrap items-center gap-space-xs text-label-sm">
-          <span class="px-space-sm py-0.5 rounded-full font-bold" :class="roleStyles[project.role]">
+        <h3 class="font-display text-[22px] font-semibold text-ink leading-snug">{{ title }}</h3>
+        <div class="flex flex-wrap items-center gap-2 font-mono-label text-[12px]">
+          <span class="px-2.5 py-0.5 font-medium" :class="roleStyles[project.role]">
             {{ cv.roles[project.role] }} · {{ t('common.team', { n: project.teamSize }) }}
           </span>
-          <span class="text-text-muted">{{ project.period }}</span>
+          <span class="text-ink-muted">{{ project.period }}</span>
         </div>
-        <p class="text-label-md text-text-muted">{{ t('card.client') }}: {{ owner }}</p>
+        <p class="font-mono-label text-[12px] text-ink-muted">{{ t('card.client') }}: {{ owner }}</p>
       </header>
 
-      <p class="text-body-lg leading-relaxed">{{ cv.projects[project.slug]?.summary }}</p>
+      <p class="text-[15px] leading-relaxed text-ink">{{ cv.projects[project.slug]?.summary }}</p>
 
       <section>
         <span :class="heading">{{ t('card.responsibilities') }}</span>
-        <ul class="flex flex-col gap-1">
-          <li v-for="(item, index) in responsibilities" :key="index">• {{ item }}</li>
+        <ul class="flex flex-col gap-1.5">
+          <li v-for="(item, index) in responsibilities" :key="index" class="flex items-start gap-2">
+            <span class="text-ink-muted" aria-hidden="true">—</span>
+            <span>{{ item }}</span>
+          </li>
         </ul>
       </section>
 
       <section v-if="project.deliverables?.length">
         <span :class="heading">{{ t('card.deliverables') }}</span>
-        <div class="flex flex-wrap gap-space-xs">
+        <div class="flex flex-wrap gap-1.5">
           <span
             v-for="code in project.deliverables"
             :key="code"
-            class="px-2 py-0.5 rounded-full bg-domain-ai/10 text-domain-ai text-label-sm font-semibold"
-          >✓ {{ cv.deliverables[code] }}</span>
+            class="px-2.5 py-0.5 bg-pine-soft text-pine border border-pine-border font-mono-label text-[12px] font-medium"
+          >{{ cv.deliverables[code] }}</span>
         </div>
       </section>
 
       <section>
         <span :class="heading">{{ t('card.techStack') }}</span>
-        <div class="flex flex-wrap gap-1">
+        <div class="flex flex-wrap gap-1.5">
           <span
             v-for="tech in project.technologies"
             :key="tech"
-            class="px-2 py-0.5 rounded-full text-label-sm font-medium"
-            :class="isAnalyst ? 'bg-slate-100 text-text-secondary' : 'bg-primary-container/10 text-primary-container'"
+            class="px-2.5 py-0.5 font-mono-label text-[12px] border"
+            :class="isAnalyst ? 'bg-ivory-muted text-ink-secondary border-rule' : 'bg-sienna-soft text-sienna border-sienna-border'"
           >{{ tech }}</span>
         </div>
       </section>

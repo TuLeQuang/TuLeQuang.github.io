@@ -1,23 +1,21 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { resumeData } from '@/data/resume'
 import { useCv } from '@/composables/useCv'
 
-const props = defineProps<{
+defineProps<{
   achievementId: string
-  /** Glow animation when the achievement is focused */
+  /** Highlighted when the achievement is focused */
   pulse?: boolean
 }>()
 
 const cv = useCv()
-const icon = computed(() => resumeData.achievements.find(a => a.id === props.achievementId)?.icon ?? '🏆')
 </script>
 
 <template>
   <span
-    class="px-space-sm py-0.5 rounded-full bg-gold-light text-domain-warehouse-text text-label-sm font-bold whitespace-nowrap"
-    :class="{ 'animate-pulse-glow': pulse }"
+    class="inline-flex items-center gap-1 px-2.5 py-0.5 border border-ochre-border bg-ochre-soft text-ochre font-mono-label text-[12px] font-medium whitespace-nowrap"
+    :class="{ 'ring-2 ring-ochre/40': pulse }"
   >
-    {{ icon }} {{ cv.achievements[achievementId] }}
+    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">workspace_premium</span>
+    <span>{{ cv.achievements[achievementId] }}</span>
   </span>
 </template>

@@ -10,10 +10,10 @@ const cv = useCv()
 
 <template>
   <span
-    class="px-space-sm py-0.5 rounded-full text-label-sm font-bold uppercase flex items-center gap-1"
+    class="px-2.5 py-0.5 font-mono-label text-[12px] font-medium inline-flex items-center gap-1.5"
     :class="domainStyles[domain].chip"
   >
-    <span class="w-1.5 h-1.5 rounded-full" :class="domainStyles[domain].dot" />
-    {{ cv.domains[domain] }}
+    <span class="w-1.5 h-1.5 rounded-full shrink-0" :class="domainStyles[domain].dot" aria-hidden="true" />
+    <span>{{ cv.domains[domain] }}</span>
   </span>
 </template>

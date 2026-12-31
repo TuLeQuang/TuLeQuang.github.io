@@ -164,8 +164,8 @@ describe('golden render', () => {
       apply()
       await flush()
       const header = document.querySelector('header')?.outerHTML ?? ''
-      const highlighted = Array.from(document.querySelectorAll('[id^="builder-"], [id^="analyst-"]'))
-        .map(el => `${el.id}:${el.className.includes('ring') ? 'ring' : ''}`)
+      const highlighted = Array.from(document.querySelectorAll('[id^="project-"], [id^="builder-"], [id^="analyst-"]'))
+        .map(el => `${el.id}:${el.className.includes('bg-ivory-muted') || el.className.includes('ring') ? 'active' : ''}`)
         .join('\n')
       const text = (document.body.textContent ?? '').replace(/\s+/g, ' ')
       record(`focus ${title}`, `${header}\n${highlighted}\nTEXT: ${text}`)

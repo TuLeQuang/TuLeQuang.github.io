@@ -2,25 +2,25 @@ import type { ClusterAccent, DomainColor, Project, ProjectDomain, ProjectRole, R
 import { cvMeta } from '@/composables/useCv'
 
 /**
- * Colour palettes. content/cv.md picks a key (Dictionaries › domains.color / roles.style);
- * the literal class strings must stay in this file so Tailwind generates them.
+ * Editorial colour palettes for Dual-Lens Monograph.
+ * Literal class strings stay in this file so Tailwind generates them.
  */
 const DOMAIN_PALETTE: Record<DomainColor, { chip: string; dot: string }> = {
-  ai: { chip: 'bg-domain-ai-bg text-domain-ai-text', dot: 'bg-domain-ai' },
-  logistics: { chip: 'bg-domain-logistics-bg text-domain-logistics-text', dot: 'bg-domain-logistics' },
-  iot: { chip: 'bg-domain-iot-bg text-domain-iot-text', dot: 'bg-domain-iot' },
-  warehouse: { chip: 'bg-domain-warehouse-bg text-domain-warehouse-text', dot: 'bg-domain-warehouse' },
-  adtech: { chip: 'bg-domain-adtech-bg text-domain-adtech-text', dot: 'bg-domain-adtech' },
-  supplychain: { chip: 'bg-domain-supplychain-bg text-domain-supplychain-text', dot: 'bg-domain-supplychain' },
-  crm: { chip: 'bg-domain-crm-bg text-domain-crm-text', dot: 'bg-domain-crm' },
-  hrtech: { chip: 'bg-domain-hrtech-bg text-domain-hrtech-text', dot: 'bg-domain-hrtech' }
+  ai: { chip: 'bg-domain-ai-bg text-domain-ai-text border border-pine-border', dot: 'bg-domain-ai' },
+  logistics: { chip: 'bg-domain-logistics-bg text-domain-logistics-text border border-[#c5d9e6]', dot: 'bg-domain-logistics' },
+  iot: { chip: 'bg-domain-iot-bg text-domain-iot-text border border-[#bfe0dd]', dot: 'bg-domain-iot' },
+  warehouse: { chip: 'bg-domain-warehouse-bg text-domain-warehouse-text border border-[#e6cfb9]', dot: 'bg-domain-warehouse' },
+  adtech: { chip: 'bg-domain-adtech-bg text-domain-adtech-text border border-[#e6c5cb]', dot: 'bg-domain-adtech' },
+  supplychain: { chip: 'bg-domain-supplychain-bg text-domain-supplychain-text border border-[#c4decb]', dot: 'bg-domain-supplychain' },
+  crm: { chip: 'bg-domain-crm-bg text-domain-crm-text border border-[#c8d0e0]', dot: 'bg-domain-crm' },
+  hrtech: { chip: 'bg-domain-hrtech-bg text-domain-hrtech-text border border-[#dfd6be]', dot: 'bg-domain-hrtech' }
 }
 
 const ROLE_PALETTE: Record<RoleStyle, string> = {
-  purple: 'bg-secondary-purple-light text-domain-ai-text',
-  gradient: 'bg-linear-to-r from-primary-container to-domain-ai text-white',
-  green: 'bg-domain-supplychain-bg text-domain-supplychain-text',
-  blue: 'bg-primary-blue-light text-primary-blue-dark'
+  purple: 'bg-pine-soft text-pine border border-pine-border',
+  gradient: 'bg-ink text-ivory border border-ink',
+  green: 'bg-pine-soft text-pine border border-pine-border',
+  blue: 'bg-sienna-soft text-sienna border border-sienna-border'
 }
 
 const mapValues = <T, R>(record: Record<string, T>, fn: (value: T) => R): Record<string, R> =>
@@ -36,38 +36,34 @@ export const roleStyles: Record<ProjectRole, string> = mapValues(cvMeta.roles, r
 /** Dual role (BA + Dev) = role styled `gradient` in content/cv.md › Dictionaries › roles. */
 export const isDualRole = (role: ProjectRole): boolean => cvMeta.roles[role]?.style === 'gradient'
 
-/**
- * Galaxy node accent → classes. `text / chip / stroke / border` are for the dark hero;
- * `lightText / lightBar / lightRing` are the same hue tuned for light sections (BuilderSkills),
- * so a skill keeps one colour identity across the page.
- */
+/** Skill accent mapping for Monograph light surfaces. */
 export const accentStyles: Record<
   ClusterAccent,
   { text: string; chip: string; stroke: string; border: string; lightText: string; lightBar: string; lightRing: string }
 > = {
   primary: {
-    text: 'text-primary', chip: 'bg-primary/20 text-primary', stroke: 'var(--color-primary)',
-    border: 'border-primary/30 hover:border-primary/70',
-    lightText: 'text-primary-container', lightBar: 'bg-primary-container', lightRing: 'ring-primary-container/40'
+    text: 'text-pine', chip: 'bg-pine-soft text-pine', stroke: 'var(--color-pine)',
+    border: 'border-pine-border hover:border-pine',
+    lightText: 'text-pine', lightBar: 'bg-pine', lightRing: 'ring-pine/40'
   },
   secondary: {
-    text: 'text-secondary', chip: 'bg-secondary/20 text-secondary', stroke: 'var(--color-secondary)',
-    border: 'border-secondary/30 hover:border-secondary/70',
-    lightText: 'text-secondary-container', lightBar: 'bg-secondary-container', lightRing: 'ring-secondary-container/40'
+    text: 'text-sienna', chip: 'bg-sienna-soft text-sienna', stroke: 'var(--color-sienna)',
+    border: 'border-sienna-border hover:border-sienna',
+    lightText: 'text-sienna', lightBar: 'bg-sienna', lightRing: 'ring-sienna/40'
   },
   tertiary: {
-    text: 'text-tertiary', chip: 'bg-tertiary-container/30 text-tertiary', stroke: 'var(--color-tertiary)',
-    border: 'border-tertiary/30 hover:border-tertiary/70',
-    lightText: 'text-tertiary-container', lightBar: 'bg-tertiary', lightRing: 'ring-tertiary/50'
+    text: 'text-ochre', chip: 'bg-ochre-soft text-ochre', stroke: 'var(--color-ochre)',
+    border: 'border-ochre-border hover:border-ochre',
+    lightText: 'text-ochre', lightBar: 'bg-ochre', lightRing: 'ring-ochre/40'
   },
   iot: {
-    text: 'text-domain-iot', chip: 'bg-domain-iot/20 text-domain-iot', stroke: 'var(--color-domain-iot)',
-    border: 'border-domain-iot/30 hover:border-domain-iot/70',
+    text: 'text-domain-iot-text', chip: 'bg-domain-iot-bg text-domain-iot-text', stroke: 'var(--color-domain-iot)',
+    border: 'border-[#bfe0dd] hover:border-domain-iot',
     lightText: 'text-domain-iot-text', lightBar: 'bg-domain-iot', lightRing: 'ring-domain-iot/40'
   }
 }
 
-/** Technology keywords that belong to each Galaxy skill category (content/cv.md › Skills › clusters.<id>.keywords). */
+/** Technology keywords that belong to each skill category (content/cv.md › Skills › clusters.<id>.keywords). */
 export const skillKeywords: Record<SkillCategory, string[]> = cvMeta.skillKeywords
 
 export const techMatchesSkill = (tech: string, category: SkillCategory): boolean =>
@@ -78,14 +74,14 @@ export const projectMatchesSkill = (project: Project, category: SkillCategory): 
     ? (project.deliverables?.length ?? 0) > 0
     : project.technologies.some(tech => techMatchesSkill(tech, category))
 
-/** Reverse lookup: which Galaxy node owns a technology (for Smart Tag clicks). */
+/** Reverse lookup: which skill node owns a technology (for Smart Tag clicks). */
 export const categoryOfTech = (tech: string): SkillCategory | undefined =>
   (Object.keys(skillKeywords) as SkillCategory[]).find(c => skillKeywords[c].includes(tech))
 
-/** Material Symbols used for each social platform (as in code.html). */
+/** Material Symbols used for each social platform. */
 export const socialIcons: Record<SocialIcon, string> = {
-  github: 'terminal',
-  linkedin: 'share',
+  github: 'code',
+  linkedin: 'work',
   facebook: 'public'
 }
 

@@ -8,14 +8,13 @@ const { locale, setLocale } = useLocale()
 
 interface LangOption {
   code: Locale
-  flag: string
   label: string
   title: string
 }
 
 const languageOptions: LangOption[] = [
-  { code: 'en', flag: '🇬🇧', label: 'ENG', title: 'English' },
-  { code: 'vi', flag: '🇻🇳', label: 'VN', title: 'Tiếng Việt' }
+  { code: 'vi', label: 'VI', title: 'Tiếng Việt' },
+  { code: 'en', label: 'EN', title: 'English' }
 ]
 </script>
 
@@ -23,7 +22,7 @@ const languageOptions: LangOption[] = [
   <div
     role="radiogroup"
     :aria-label="t('lang.switch')"
-    class="inline-flex items-center h-8 rounded-full bg-surface-container p-0.5 shrink-0"
+    class="inline-flex items-center border border-rule bg-paper p-0.5 shrink-0"
   >
     <button
       v-for="item in languageOptions"
@@ -34,16 +33,15 @@ const languageOptions: LangOption[] = [
       :aria-pressed="locale === item.code"
       :aria-label="item.title"
       :title="item.title"
-      class="h-7 px-2.5 rounded-full text-label-md font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer select-none"
+      class="h-7 min-w-[36px] px-2.5 font-mono-label text-[12px] font-medium inline-flex items-center justify-center transition-colors cursor-pointer select-none"
       :class="
         locale === item.code
-          ? 'bg-primary-container text-on-primary-container shadow-xs'
-          : 'text-on-surface-variant hover:text-on-surface'
+          ? 'bg-ink text-ivory'
+          : 'text-ink-muted hover:text-ink'
       "
       @click="setLocale(item.code)"
     >
-      <span class="text-base leading-none" aria-hidden="true">{{ item.flag }}</span>
-      <span>{{ item.label }}</span>
+      {{ item.label }}
     </button>
   </div>
 </template>

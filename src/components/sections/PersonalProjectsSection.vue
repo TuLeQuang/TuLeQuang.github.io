@@ -9,105 +9,91 @@ const projects = resumeData.personalProjects
 </script>
 
 <template>
+  <!-- Full-bleed Obsidian Ink Showcase: Concise executive overview linking to the dedicated SRS-Platform landing page -->
   <section
     v-if="projects.length"
     id="personal-projects"
-    class="w-full bg-content-surface text-text-primary px-gutter-mobile sm:px-gutter lg:px-margin py-space-2xl md:py-space-3xl border-t border-border-subtle"
+    class="w-full bg-obsidian text-obsidian-text py-12 md:py-16 border-b border-obsidian-border"
   >
-    <div class="max-w-7xl mx-auto flex flex-col gap-space-xl">
-      <header class="flex flex-col gap-space-xs">
-        <span class="text-label-sm font-bold uppercase tracking-widest text-domain-ai">
-          {{ t('personalProjects.eyebrow') }}
-        </span>
-        <h2 class="text-headline-xl-mobile md:text-headline-xl text-text-primary tracking-tight">
-          {{ t('personalProjects.title') }}
-        </h2>
-        <p class="text-body-lg text-text-secondary max-w-2xl">
-          {{ t('personalProjects.subtitle') }}
-        </p>
-      </header>
+    <div class="max-w-6xl mx-auto px-gutter-mobile sm:px-gutter">
+      <article
+        v-for="project in projects"
+        :key="project.slug"
+        v-reveal
+        class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
+      >
+        <!-- Left: Concise Narrative + Primary CTA -->
+        <div class="lg:col-span-7 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center gap-2 font-mono-label text-[12px]">
+            <span class="px-2.5 py-0.5 bg-obsidian-accent text-obsidian font-semibold">
+              {{ t('personalProjects.badge') }}
+            </span>
+            <span class="text-obsidian-muted">{{ cv.personalProjects[project.slug]?.role }}</span>
+            <span class="text-obsidian-muted" aria-hidden="true">·</span>
+            <span class="text-obsidian-muted">{{ project.period }}</span>
+          </div>
 
-      <div class="grid grid-cols-1 gap-space-lg">
-        <article
-          v-for="project in projects"
-          :key="project.slug"
-          v-reveal
-          class="bg-content-bg rounded-2xl border border-border-subtle shadow-md hover:shadow-xl transition-shadow p-space-lg sm:p-space-xl flex flex-col gap-space-md"
-        >
-          <div class="flex flex-col md:flex-row md:items-start justify-between gap-space-md">
-            <div class="flex flex-col gap-space-xs">
-              <div class="flex flex-wrap items-center gap-space-xs">
-                <span class="px-space-sm py-0.5 rounded-full bg-domain-ai-bg text-domain-ai-text text-label-sm font-bold uppercase">
-                  {{ t('personalProjects.badge') }}
-                </span>
-                <span class="px-space-sm py-0.5 rounded-full bg-primary-blue-light text-primary-blue-dark text-label-sm font-semibold">
-                  {{ cv.personalProjects[project.slug]?.role }}
-                </span>
-                <span class="text-label-sm text-text-muted">{{ project.period }}</span>
-              </div>
+          <h2 class="font-display text-[30px] leading-[36px] sm:text-[38px] sm:leading-[44px] font-semibold text-white tracking-tight">
+            {{ cv.personalProjects[project.slug]?.title }}
+          </h2>
 
-              <h3 class="text-headline-lg text-text-primary">
-                {{ cv.personalProjects[project.slug]?.title }}
-              </h3>
-              <p class="text-body-md font-medium text-domain-ai-text">
-                {{ cv.personalProjects[project.slug]?.tagline }}
-              </p>
-            </div>
+          <p class="text-[16px] text-obsidian-accent font-medium leading-snug">
+            {{ cv.personalProjects[project.slug]?.tagline }}
+          </p>
 
+          <p class="text-[15px] leading-relaxed text-obsidian-muted max-w-[60ch]">
+            {{ cv.personalProjects[project.slug]?.summary }}
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
             <a
               :href="project.url"
               target="_blank"
               rel="noopener noreferrer"
-              class="shrink-0 inline-flex items-center justify-center gap-1.5 px-space-md py-2.5 rounded-xl bg-primary-container hover:bg-primary-blue-dark text-on-primary-container text-label-md font-semibold shadow-sm transition-colors"
+              class="min-h-11 px-5 py-2.5 bg-ivory text-obsidian text-[14px] font-semibold inline-flex items-center gap-2 hover:bg-ivory-deep transition-colors"
             >
-              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">language</span>
               <span>{{ t('personalProjects.visit') }}</span>
-              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">arrow_outward</span>
             </a>
-          </div>
 
-          <p class="text-body-lg text-text-secondary leading-relaxed">
-            {{ cv.personalProjects[project.slug]?.summary }}
-          </p>
-
-          <div>
-            <span class="text-label-sm text-text-muted uppercase tracking-wider font-semibold block mb-space-xs">
-              {{ t('personalProjects.highlights') }}
-            </span>
-            <ul class="grid grid-cols-1 md:grid-cols-2 gap-space-xs text-body-md text-text-secondary">
-              <li
-                v-for="(item, idx) in cv.personalProjects[project.slug]?.highlights ?? []"
-                :key="idx"
-                class="flex items-start gap-2"
-              >
-                <span class="material-symbols-outlined text-[16px] text-domain-ai shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
-                <span>{{ item }}</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="pt-space-sm border-t border-border-subtle flex flex-wrap items-center justify-between gap-space-sm">
             <div class="flex flex-wrap gap-1.5">
               <span
                 v-for="tech in project.technologies"
                 :key="tech"
-                class="px-2.5 py-0.5 rounded-full bg-slate-100 text-text-secondary text-label-sm font-medium"
+                class="px-2.5 py-1 border border-obsidian-border bg-obsidian-card font-mono-label text-[12px] text-obsidian-muted"
               >
                 {{ tech }}
               </span>
             </div>
-            <a
-              :href="project.url"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-label-md font-semibold text-primary-container hover:underline inline-flex items-center gap-1"
-            >
-              <span>{{ project.url }}</span>
-              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_outward</span>
-            </a>
           </div>
-        </article>
-      </div>
+        </div>
+
+        <!-- Right: Compact Scannable Highlights -->
+        <div class="lg:col-span-5 border-t border-obsidian-border">
+          <h3 class="sr-only">{{ t('personalProjects.highlights') }}</h3>
+          <ul class="divide-y divide-obsidian-border">
+            <li
+              v-for="(item, idx) in cv.personalProjects[project.slug]?.highlights ?? []"
+              :key="idx"
+              class="py-3.5 flex items-start gap-2.5 text-[14px] leading-relaxed text-obsidian-text/90"
+            >
+              <span class="material-symbols-outlined text-[17px] text-obsidian-accent shrink-0 mt-0.5" aria-hidden="true">
+                check
+              </span>
+              <span>{{ item }}</span>
+            </li>
+          </ul>
+          <a
+            :href="project.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-3 inline-flex items-center gap-1.5 font-mono-label text-[12px] text-obsidian-muted hover:text-obsidian-accent underline underline-offset-4 transition-colors"
+          >
+            <span>{{ project.url.replace(/^https?:\/\//, '').replace(/\/$/, '') }}</span>
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_outward</span>
+          </a>
+        </div>
+      </article>
     </div>
   </section>
 </template>

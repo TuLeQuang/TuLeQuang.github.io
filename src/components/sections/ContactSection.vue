@@ -2,10 +2,9 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import ContactActions from '@/components/common/ContactActions.vue'
-import ContactBackground from '@/components/contact/ContactBackground.vue'
 import SectionHeader from '@/components/common/SectionHeader.vue'
 import { resumeData } from '@/data/resume'
-import { cvFileName, cvHref } from '@/utils/contact'
+import { cvFileName, cvHref, cvHtmlHref } from '@/utils/contact'
 import { formatPhone, socialIcons } from '@/utils/styleMaps'
 import type { Locale } from '@/types'
 import { useCv } from '@/composables/useCv'
@@ -15,14 +14,11 @@ const cv = useCv()
 const current = computed(() => locale.value as Locale)
 const { email, phone, socialLinks } = resumeData.personalInfo
 const socials = socialLinks.filter(link => link.url)
-const card = 'flex flex-col gap-space-md p-space-lg sm:p-space-xl rounded-xl bg-surface-container/60 backdrop-blur-md border border-outline-variant/20'
-const row = 'flex items-center gap-space-sm text-on-surface-variant p-space-xs rounded-lg'
 </script>
 
 <template>
-  <section id="contact" class="relative w-full bg-[#0f172a] text-on-surface px-gutter-mobile sm:px-gutter lg:px-margin py-space-2xl md:py-space-3xl overflow-hidden select-none">
-    <ContactBackground />
-    <div class="relative z-10 max-w-7xl mx-auto flex flex-col gap-space-xl md:gap-space-2xl">
+  <section id="contact" class="w-full bg-obsidian text-obsidian-text py-14 md:py-20">
+    <div class="max-w-6xl mx-auto px-gutter-mobile sm:px-gutter flex flex-col gap-10">
       <SectionHeader
         tone="contact"
         :eyebrow="t('contact.eyebrow')"
@@ -30,88 +26,101 @@ const row = 'flex items-center gap-space-sm text-on-surface-variant p-space-xs r
         :subtitle="cv.narrative.contact.subtitle"
       />
 
-      <!-- Mobile: large tap targets (Email · Call · CV) -->
-      <div v-reveal class="md:hidden flex flex-col gap-space-sm">
+      <!-- Mobile: large 48px+ tap targets (Email · Call · Online CV · PDF CV) -->
+      <div v-reveal class="md:hidden flex flex-col gap-3">
         <ContactActions tone="dark" />
-        <div :class="row" class="justify-center">
-          <span class="material-symbols-outlined text-tertiary text-[20px]">pin_drop</span>
+        <div class="flex items-center justify-center gap-2 py-1 text-[13px] text-obsidian-muted">
+          <span class="material-symbols-outlined text-[18px] text-obsidian-accent" aria-hidden="true">pin_drop</span>
           <span>{{ cv.profile.location }}</span>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-space-xl">
-        <!-- Identity -->
-        <div v-reveal :class="card">
-          <div class="flex items-center gap-space-sm">
-            <span class="text-3xl" aria-hidden="true">👨‍💻</span>
-            <div>
-              <h3 class="text-headline-md text-on-surface">{{ cv.profile.name }}</h3>
-              <span class="text-label-sm text-primary uppercase tracking-wider font-semibold">
-                {{ cv.profile.role }} → {{ cv.profile.targetRole }}
-              </span>
-            </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 border-t border-l border-obsidian-border bg-obsidian-card">
+        <!-- Identity & Objective -->
+        <div v-reveal class="p-6 border-r border-b border-obsidian-border flex flex-col justify-between gap-4">
+          <div>
+            <h3 class="font-display text-[22px] font-semibold text-white">{{ cv.profile.name }}</h3>
+            <p class="font-mono-label text-[12px] text-obsidian-accent mt-1">
+              {{ cv.profile.role }} → {{ cv.profile.targetRole }}
+            </p>
+            <p class="text-[14px] text-obsidian-muted leading-relaxed mt-3">
+              {{ cv.narrative.contact.identity }}
+            </p>
           </div>
-          <p class="text-body-md text-on-surface-variant leading-relaxed">{{ cv.narrative.contact.identity }}</p>
-          <div class="flex items-center gap-space-xs text-label-md text-tertiary">
-            <span class="material-symbols-outlined text-[18px]">verified</span>
+          <div class="flex items-start gap-2 pt-3 border-t border-obsidian-border text-[13px] text-obsidian-text">
+            <span class="material-symbols-outlined text-[18px] text-obsidian-accent shrink-0 mt-0.5" aria-hidden="true">verified</span>
             <span>{{ cv.profile.objective }}</span>
           </div>
         </div>
 
-        <!-- Direct coordinates (desktop; mobile uses ContactActions above) -->
-        <div v-reveal="100" :class="card" class="max-md:hidden">
-          <h4 class="text-headline-sm text-on-surface flex items-center gap-space-xs">
-            <span class="material-symbols-outlined text-primary text-[20px]">contacts</span>
-            <span>{{ t('contact.direct') }}</span>
+        <!-- Direct coordinates + Online/PDF CV (desktop) -->
+        <div v-reveal="80" class="max-md:hidden p-6 border-r border-b border-obsidian-border flex flex-col gap-3">
+          <h4 class="font-mono-label text-[12px] uppercase tracking-wider text-obsidian-muted mb-1">
+            {{ t('contact.direct') }}
           </h4>
-          <div class="flex flex-col gap-space-sm text-body-md">
-            <a :class="row" class="hover:text-primary hover:bg-surface-container transition-colors" :href="`mailto:${email}`">
-              <span class="material-symbols-outlined text-primary text-[20px]">mail</span>
-              <span class="select-all">{{ email }}</span>
-            </a>
-            <!-- Desktop has no dialer (Q-M7): plain, selectable text -->
-            <div :class="row">
-              <span class="material-symbols-outlined text-secondary text-[20px]">call</span>
-              <span class="select-all">{{ formatPhone(phone) }}</span>
-            </div>
-            <div :class="row">
-              <span class="material-symbols-outlined text-tertiary text-[20px]">pin_drop</span>
-              <span>{{ cv.profile.location }}</span>
-            </div>
+          <a
+            class="flex items-center gap-3 py-2 text-[14px] text-obsidian-text hover:text-obsidian-accent transition-colors"
+            :href="`mailto:${email}`"
+          >
+            <span class="material-symbols-outlined text-[19px] text-obsidian-accent" aria-hidden="true">mail</span>
+            <span class="select-all">{{ email }}</span>
+          </a>
+          <div class="flex items-center gap-3 py-2 text-[14px] text-obsidian-muted">
+            <span class="material-symbols-outlined text-[19px] text-obsidian-accent" aria-hidden="true">call</span>
+            <span class="select-all">{{ formatPhone(phone) }}</span>
+          </div>
+          <div class="flex items-center gap-3 py-2 text-[14px] text-obsidian-muted">
+            <span class="material-symbols-outlined text-[19px] text-obsidian-accent" aria-hidden="true">pin_drop</span>
+            <span>{{ cv.profile.location }}</span>
+          </div>
+          <div class="pt-3 mt-auto border-t border-obsidian-border flex flex-col gap-2">
             <a
-              :class="row"
-              class="hover:text-primary hover:bg-surface-container transition-colors"
+              class="min-h-10 px-3.5 py-2 bg-ivory text-obsidian text-[13px] font-semibold inline-flex items-center justify-between hover:bg-ivory-deep transition-colors"
+              :href="cvHtmlHref(current)"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="inline-flex items-center gap-2">
+                <span class="material-symbols-outlined text-[17px]" aria-hidden="true">description</span>
+                <span>{{ t('contact.viewCvOnline') }}</span>
+              </span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_outward</span>
+            </a>
+            <a
+              class="min-h-10 px-3.5 py-2 border border-obsidian-border text-obsidian-text text-[13px] font-medium inline-flex items-center justify-between hover:border-obsidian-accent transition-colors"
               :href="cvHref(current)"
               :download="cvFileName(current)"
               target="_blank"
               rel="noopener"
             >
-              <span class="material-symbols-outlined text-primary text-[20px]">download</span>
-              <span>{{ t('contact.downloadCv') }}</span>
+              <span class="inline-flex items-center gap-2">
+                <span class="material-symbols-outlined text-[17px]" aria-hidden="true">download</span>
+                <span>{{ t('contact.downloadCv') }}</span>
+              </span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
             </a>
           </div>
         </div>
 
-        <!-- Profiles & networks -->
-        <div v-reveal="200" :class="card">
-          <h4 class="text-headline-sm text-on-surface flex items-center gap-space-xs">
-            <span class="material-symbols-outlined text-secondary text-[20px]">public</span>
-            <span>{{ t('contact.profiles') }}</span>
+        <!-- Profiles & Networks -->
+        <div v-reveal="140" class="p-6 border-r border-b border-obsidian-border flex flex-col gap-3">
+          <h4 class="font-mono-label text-[12px] uppercase tracking-wider text-obsidian-muted mb-1">
+            {{ t('contact.profiles') }}
           </h4>
-          <div class="flex flex-col gap-space-sm">
+          <div class="flex flex-col divide-y divide-obsidian-border border-t border-b border-obsidian-border">
             <a
               v-for="link in socials"
               :key="link.platform"
-              class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-high hover:bg-primary-container text-on-surface hover:text-on-primary-container transition-all"
+              class="flex items-center justify-between py-3.5 text-[14px] font-medium text-obsidian-text hover:text-obsidian-accent transition-colors"
               :href="link.url"
               rel="noopener noreferrer"
               target="_blank"
             >
-              <span class="text-label-md font-semibold flex items-center gap-space-xs">
-                <span class="material-symbols-outlined text-[18px]">{{ socialIcons[link.icon] }}</span>
-                {{ link.platform }}
+              <span class="inline-flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px] text-obsidian-muted" aria-hidden="true">{{ socialIcons[link.icon] }}</span>
+                <span>{{ link.platform }}</span>
               </span>
-              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">arrow_outward</span>
             </a>
           </div>
         </div>

@@ -3,9 +3,13 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc -b && vite build",
+    "deploy": "wrangler deploy",
     "preview": "vite preview",
     "test": "vitest run",
     "cv:check": "node cv-pipeline/cli.ts check",
@@ -28,6 +32,7 @@
     "vite": "^8.3.0",
     "vitest": "^5.0.3",
     "vue-tsc": "^3.3.11",
+    "wrangler": "^4.177.0",
     "yaml": "^2.9.1"
   }
 }

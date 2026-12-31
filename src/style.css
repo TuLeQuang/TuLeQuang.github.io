@@ -1,140 +1,151 @@
 @import 'tailwindcss';
 
 /* ==========================================================
-   Design tokens — "Galactic Editorial" (Stitch), Tailwind v4
-   Converted from the v3 `tailwind.config` in design/code.html
+   Design System — "The Dual-Lens Monograph"
+   Gallery Ivory (#FAF9F6) · Obsidian Ink (#111111)
+   BA Lens: Forest Pine (#1B4332) · Tech Lens: Burnt Sienna (#B84A27)
    ========================================================== */
 @theme {
-  /* Fonts */
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  /* Fonts (Full Vietnamese diacritic support) */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* ---------- Colors: dark surfaces (Material) ---------- */
-  --color-background: #0b1326;
-  --color-on-background: #dae2fd;
-  --color-surface: #0b1326;
-  --color-surface-dim: #0b1326;
-  --color-surface-bright: #31394d;
-  --color-surface-tint: #b4c5ff;
-  --color-surface-variant: #2d3449;
-  --color-surface-container-lowest: #060e20;
-  --color-surface-container-low: #131b2e;
-  --color-surface-container: #171f33;
-  --color-surface-container-high: #222a3d;
-  --color-surface-container-highest: #2d3449;
-  --color-on-surface: #dae2fd;
-  --color-on-surface-variant: #c3c6d7;
-  --color-inverse-surface: #dae2fd;
-  --color-inverse-on-surface: #283044;
-  --color-outline: #8d90a0;
-  --color-outline-variant: #434655;
-  --color-galaxy-bg-to: #1e293b;
+  /* ---------- Core Surfaces ---------- */
+  --color-ivory: #faf9f6;
+  --color-ivory-muted: #f2efe8;
+  --color-ivory-deep: #e8e3d9;
+  --color-paper: #ffffff;
+  --color-rule: #ded9ce;
+  --color-rule-strong: #171614;
 
-  /* Primary */
-  --color-primary: #b4c5ff;
-  --color-on-primary: #002a78;
-  --color-primary-container: #2563eb;
-  --color-on-primary-container: #eeefff;
-  --color-primary-fixed: #dbe1ff;
-  --color-primary-fixed-dim: #b4c5ff;
-  --color-on-primary-fixed: #00174b;
-  --color-on-primary-fixed-variant: #003ea8;
-  --color-inverse-primary: #0053db;
-  --color-primary-blue-dark: #1d4ed8;
-  --color-primary-blue-light: #dbeafe;
+  /* Ink */
+  --color-ink: #121210;
+  --color-ink-secondary: #3e3c37;
+  --color-ink-muted: #646058;
 
-  /* Secondary */
-  --color-secondary: #d2bbff;
-  --color-on-secondary: #3f008e;
-  --color-secondary-container: #6001d1;
-  --color-on-secondary-container: #c9aeff;
-  --color-secondary-fixed: #eaddff;
-  --color-secondary-fixed-dim: #d2bbff;
-  --color-on-secondary-fixed: #25005a;
-  --color-on-secondary-fixed-variant: #5a00c6;
-  --color-secondary-purple-light: #ede9fe;
+  /* Obsidian Showcase Surface (SRS-Platform & Dark Contrast Band) */
+  --color-obsidian: #111110;
+  --color-obsidian-card: #1a1917;
+  --color-obsidian-border: #2e2d29;
+  --color-obsidian-text: #f5f4f0;
+  --color-obsidian-muted: #bfbcb3;
+  --color-obsidian-accent: #e5a06e;
 
-  /* Tertiary */
-  --color-tertiary: #ffb95f;
-  --color-on-tertiary: #472a00;
-  --color-tertiary-container: #996100;
-  --color-on-tertiary-container: #ffeedd;
-  --color-tertiary-fixed: #ffddb8;
-  --color-tertiary-fixed-dim: #ffb95f;
-  --color-on-tertiary-fixed: #2a1700;
-  --color-on-tertiary-fixed-variant: #653e00;
-  --color-gold-light: #fef3c7;
+  /* Dual-Lens Brand Accents */
+  --color-pine: #1b4332;
+  --color-pine-hover: #143326;
+  --color-pine-soft: #eef5f1;
+  --color-pine-border: #cde0d5;
 
-  /* Error */
-  --color-error: #ffb4ab;
-  --color-on-error: #690005;
-  --color-error-container: #93000a;
-  --color-on-error-container: #ffdad6;
+  --color-sienna: #a63d1f;
+  --color-sienna-hover: #8a3117;
+  --color-sienna-soft: #fbf2ec;
+  --color-sienna-border: #ebd2c3;
 
-  /* ---------- Colors: light content sections ---------- */
+  --color-ochre: #8c5a10;
+  --color-ochre-soft: #fbf5e6;
+  --color-ochre-border: #eadab0;
+
+  /* ---------- Semantic Compatibility Aliases ---------- */
+  --color-background: #faf9f6;
+  --color-on-background: #121210;
+  --color-surface: #faf9f6;
+  --color-surface-container-lowest: #faf9f6;
+  --color-surface-container-low: #f2efe8;
+  --color-surface-container: #eae6dc;
+  --color-surface-container-high: #e0dbd0;
+  --color-on-surface: #121210;
+  --color-on-surface-variant: #4f4c45;
+  --color-outline: #646058;
+  --color-outline-variant: #ded9ce;
+
+  --color-primary: #1b4332;
+  --color-on-primary: #faf9f6;
+  --color-primary-container: #1b4332;
+  --color-on-primary-container: #faf9f6;
+  --color-primary-blue-dark: #143326;
+  --color-primary-blue-light: #eef5f1;
+
+  --color-secondary: #a63d1f;
+  --color-secondary-container: #a63d1f;
+  --color-secondary-purple-light: #fbf2ec;
+
+  --color-tertiary: #8c5a10;
+  --color-tertiary-container: #8c5a10;
+  --color-gold-light: #fbf5e6;
+
   --color-content-bg: #ffffff;
-  --color-content-surface: #f8fafc;
-  --color-text-primary: #0f172a;
-  --color-text-secondary: #475569;
-  --color-text-muted: #94a3b8;
-  --color-border-subtle: #e2e8f0;
+  --color-content-surface: #f2efe8;
+  --color-text-primary: #121210;
+  --color-text-secondary: #3e3c37;
+  --color-text-muted: #646058;
+  --color-border-subtle: #ded9ce;
 
-  /* ---------- Colors: domains ---------- */
-  --color-domain-ai: #8b5cf6;
-  --color-domain-ai-bg: #f5f3ff;
-  --color-domain-ai-text: #6d28d9;
-  --color-domain-logistics: #3b82f6;
-  --color-domain-logistics-bg: #eff6ff;
-  --color-domain-logistics-text: #1d4ed8;
-  --color-domain-iot: #14b8a6;
-  --color-domain-iot-bg: #f0fdfa;
-  --color-domain-iot-text: #0f766e;
-  --color-domain-warehouse: #f97316;
-  --color-domain-warehouse-bg: #fff7ed;
-  --color-domain-warehouse-text: #c2410c;
-  --color-domain-adtech: #ec4899;
-  --color-domain-adtech-bg: #fdf2f8;
-  --color-domain-adtech-text: #be185d;
-  --color-domain-supplychain: #10b981;
-  --color-domain-supplychain-bg: #ecfdf5;
-  --color-domain-supplychain-text: #047857;
-  --color-domain-crm: #6366f1;
-  --color-domain-crm-bg: #eef2ff;
-  --color-domain-crm-text: #4338ca;
-  --color-domain-hrtech: #06b6d4;
-  --color-domain-hrtech-bg: #ecfeff;
-  --color-domain-hrtech-text: #0e7490;
+  /* ---------- Domain Tints (Editorial High-Contrast ≥ 4.5:1) ---------- */
+  --color-domain-ai: #1b4332;
+  --color-domain-ai-bg: #eef5f1;
+  --color-domain-ai-text: #163729;
 
-  /* ---------- Typography (size + line-height + weight) ---------- */
-  --text-display-hero: 36px;
-  --text-display-hero--line-height: 44px;
-  --text-display-hero--font-weight: 700;
-  --text-display-hero-mobile: 28px;
-  --text-display-hero-mobile--line-height: 36px;
-  --text-display-hero-mobile--font-weight: 700;
-  --text-headline-xl: 32px;
-  --text-headline-xl--line-height: 40px;
-  --text-headline-xl--font-weight: 700;
-  --text-headline-xl-mobile: 24px;
+  --color-domain-logistics: #1d4e6e;
+  --color-domain-logistics-bg: #edf4f8;
+  --color-domain-logistics-text: #153c56;
+
+  --color-domain-iot: #115e59;
+  --color-domain-iot-bg: #ecf6f5;
+  --color-domain-iot-text: #0d4a46;
+
+  --color-domain-warehouse: #8c4a12;
+  --color-domain-warehouse-bg: #faf2ea;
+  --color-domain-warehouse-text: #6e390d;
+
+  --color-domain-adtech: #8b2e3d;
+  --color-domain-adtech-bg: #f9eff1;
+  --color-domain-adtech-text: #6e222f;
+
+  --color-domain-supplychain: #2d5a3c;
+  --color-domain-supplychain-bg: #eef5f0;
+  --color-domain-supplychain-text: #1f442c;
+
+  --color-domain-crm: #3a4668;
+  --color-domain-crm-bg: #eff2f7;
+  --color-domain-crm-text: #2a3450;
+
+  --color-domain-hrtech: #5b4b2a;
+  --color-domain-hrtech-bg: #f6f3eb;
+  --color-domain-hrtech-text: #45381e;
+
+  /* ---------- Typography Scale ---------- */
+  --text-display-hero: 56px;
+  --text-display-hero--line-height: 62px;
+  --text-display-hero--font-weight: 600;
+  --text-display-hero-mobile: 36px;
+  --text-display-hero-mobile--line-height: 42px;
+  --text-display-hero-mobile--font-weight: 600;
+  --text-headline-xl: 36px;
+  --text-headline-xl--line-height: 42px;
+  --text-headline-xl--font-weight: 600;
+  --text-headline-xl-mobile: 26px;
   --text-headline-xl-mobile--line-height: 32px;
-  --text-headline-xl-mobile--font-weight: 700;
-  --text-headline-lg: 24px;
-  --text-headline-lg--line-height: 32px;
-  --text-headline-lg--font-weight: 700;
+  --text-headline-xl-mobile--font-weight: 600;
+  --text-headline-lg: 22px;
+  --text-headline-lg--line-height: 28px;
+  --text-headline-lg--font-weight: 600;
   --text-headline-md: 18px;
   --text-headline-md--line-height: 26px;
   --text-headline-md--font-weight: 600;
-  --text-headline-sm: 16px;
-  --text-headline-sm--line-height: 24px;
+  --text-headline-sm: 15px;
+  --text-headline-sm--line-height: 22px;
   --text-headline-sm--font-weight: 600;
   --text-body-lg: 16px;
-  --text-body-lg--line-height: 26px;
+  --text-body-lg--line-height: 27px;
   --text-body-md: 14px;
-  --text-body-md--line-height: 22px;
-  --text-label-md: 12px;
-  --text-label-md--line-height: 16px;
+  --text-body-md--line-height: 23px;
+  --text-label-md: 13px;
+  --text-label-md--line-height: 18px;
   --text-label-md--font-weight: 500;
-  --text-label-sm: 11px;
-  --text-label-sm--line-height: 14px;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
 
   /* ---------- Spacing ---------- */
   --spacing-space-xs: 0.25rem;
@@ -142,19 +153,12 @@
   --spacing-space-md: 1rem;
   --spacing-space-lg: 1.5rem;
   --spacing-space-xl: 2rem;
-  --spacing-space-2xl: 3rem;
-  --spacing-space-3xl: 6rem;
-  --spacing-gutter: 1.5rem;
-  --spacing-gutter-mobile: 1rem;
-  --spacing-margin: 2rem;
-  --spacing-margin-mobile: 1rem;
-
-  /* Radius: v4 defaults already match code.html (sm .25 / lg .5 / xl .75 / 2xl 1rem) */
-
-  /* ---------- Animations ---------- */
-  --animate-float: float 8s ease-in-out infinite;
-  --animate-pulse-glow: pulse-glow 2s ease-in-out infinite;
-  --animate-dash-flow: dash-flow 1.5s linear infinite;
+  --spacing-space-2xl: 3.5rem;
+  --spacing-space-3xl: 5.5rem;
+  --spacing-gutter: 1.75rem;
+  --spacing-gutter-mobile: 1.125rem;
+  --spacing-margin: 2.5rem;
+  --spacing-margin-mobile: 1.125rem;
 }
 
 @layer base {
@@ -165,40 +169,67 @@
   }
   html {
     scroll-behavior: smooth;
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
   }
   body {
-    background-color: var(--color-background);
-    color: var(--color-on-surface);
-    overscroll-behavior: none;
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    overscroll-behavior-y: none;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+  ::selection {
+    background-color: var(--color-pine);
+    color: var(--color-ivory);
+  }
   section[id] {
-    scroll-margin-top: 5rem; /* fixed header h-20 */
+    scroll-margin-top: 4.75rem;
   }
   @media (max-width: 767px) {
     section[id] {
-      scroll-margin-top: 3.5rem; /* mobile header h-14 */
+      scroll-margin-top: 3.75rem;
     }
   }
   button:not(:disabled),
   [role='button'] {
-    cursor: pointer; /* v4 removed the default pointer cursor */
+    cursor: pointer;
+  }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--color-pine);
+    outline-offset: 2px;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  p,
+  li,
+  blockquote {
+    text-wrap: pretty;
   }
 }
 
-/* Material Symbols: keep icon glyphs from inheriting text metrics */
+.font-display {
+  font-family: var(--font-display);
+}
+.font-mono-label {
+  font-family: var(--font-mono);
+}
+
 .material-symbols-outlined {
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
   line-height: 1;
   user-select: none;
 }
 
-::-webkit-scrollbar {
-  display: none;
-}
-
-/* Mobile horizontal strips (HScroll, FilterBar): hide scrollbar + fade both edges */
+/* Mobile horizontal strips */
 @utility no-scrollbar {
   scrollbar-width: none;
   &::-webkit-scrollbar {
@@ -206,39 +237,26 @@
   }
 }
 @utility mask-fade-x {
-  mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
 }
 
-/* ==========================================================
-   Keyframes
-   ========================================================== */
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
-}
-
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 0 0 rgb(245 158 11 / 0.35); }
-  50% { box-shadow: 0 0 0 8px rgb(245 158 11 / 0), 0 0 24px rgb(245 158 11 / 0.45); }
-}
-
-@keyframes dash-flow {
-  to { stroke-dashoffset: -20; }
-}
-
+/* Single authored reveal curve (exponential ease-out) */
 @keyframes reveal {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-/* ==========================================================
-   Shared interaction states (used by v-reveal & useFocus)
-   ========================================================== */
 .reveal-init {
   opacity: 0;
 }
 .reveal-in {
-  animation: reveal 0.6s ease forwards;
+  animation: reveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -248,10 +266,7 @@
   .reveal-init {
     opacity: 1;
   }
-  .reveal-in,
-  .animate-pulse-glow,
-  .animate-dash-flow,
-  .animate-float {
+  .reveal-in {
     animation: none;
   }
 }

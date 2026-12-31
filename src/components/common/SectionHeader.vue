@@ -2,7 +2,7 @@
 type Tone = 'builder' | 'analyst' | 'contact'
 
 const props = defineProps<{
-  eyebrow: string
+  eyebrow?: string
   title: string
   subtitle: string
   metaLabel?: string
@@ -10,24 +10,27 @@ const props = defineProps<{
   tone: Tone
 }>()
 
-const tones: Record<Tone, { eyebrow: string; title: string; subtitle: string; meta: string }> = {
+const tones: Record<Tone, { bar: string; title: string; subtitle: string; meta: string; border: string }> = {
   builder: {
-    eyebrow: 'bg-primary-blue-light text-primary-blue-dark',
-    title: 'text-primary-container',
-    subtitle: 'text-text-secondary',
-    meta: 'text-text-primary'
+    bar: 'bg-sienna',
+    title: 'text-ink',
+    subtitle: 'text-ink-secondary',
+    meta: 'text-sienna',
+    border: 'border-rule-strong'
   },
   analyst: {
-    eyebrow: 'bg-secondary-purple-light text-domain-ai-text',
-    title: 'text-domain-ai',
-    subtitle: 'text-text-secondary',
-    meta: 'text-domain-ai-text'
+    bar: 'bg-pine',
+    title: 'text-ink',
+    subtitle: 'text-ink-secondary',
+    meta: 'text-pine',
+    border: 'border-rule-strong'
   },
   contact: {
-    eyebrow: 'bg-primary/20 text-primary',
-    title: 'text-on-surface',
-    subtitle: 'text-on-surface-variant',
-    meta: 'text-on-surface'
+    bar: 'bg-obsidian-accent',
+    title: 'text-obsidian-text',
+    subtitle: 'text-obsidian-muted',
+    meta: 'text-obsidian-accent',
+    border: 'border-obsidian-border'
   }
 }
 
@@ -35,22 +38,35 @@ const style = tones[props.tone]
 </script>
 
 <template>
-  <div v-reveal class="flex flex-col sm:flex-row sm:items-end justify-between gap-space-md pb-space-lg">
-    <div>
-      <div
-        class="inline-flex items-center gap-space-xs px-space-sm py-0.5 rounded-full text-label-md font-bold mb-space-xs"
-        :class="style.eyebrow"
-      >
-        <span>{{ eyebrow }}</span>
+  <header
+    v-reveal
+    class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b"
+    :class="style.border"
+  >
+    <div class="max-w-3xl">
+      <div class="flex items-center gap-2.5 mb-2">
+        <span class="w-2.5 h-2.5 rounded-full shrink-0" :class="style.bar" aria-hidden="true" />
+        <span
+          v-if="eyebrow"
+          class="font-mono-label text-[12px] uppercase tracking-wider"
+          :class="style.meta"
+        >
+          {{ eyebrow }}
+        </span>
       </div>
-      <h2 class="text-headline-xl-mobile md:text-headline-xl flex items-center gap-space-sm" :class="style.title">
-        <span>{{ title }}</span>
+      <h2 class="font-display text-headline-xl-mobile md:text-headline-xl tracking-tight" :class="style.title">
+        {{ title }}
       </h2>
-      <p class="text-headline-md mt-1" :class="style.subtitle">{{ subtitle }}</p>
+      <p class="text-body-lg mt-2.5 max-w-[65ch]" :class="style.subtitle">{{ subtitle }}</p>
     </div>
-    <div v-if="metaLabel && metaValue" class="text-left sm:text-right">
-      <span class="text-label-md text-text-muted uppercase tracking-widest block">{{ metaLabel }}</span>
-      <span class="text-headline-sm" :class="style.meta">{{ metaValue }}</span>
+    <div v-if="metaLabel && metaValue" class="text-left md:text-right shrink-0">
+      <span
+        class="font-mono-label text-[12px] uppercase tracking-wider block"
+        :class="tone === 'contact' ? 'text-obsidian-muted' : 'text-ink-muted'"
+      >
+        {{ metaLabel }}
+      </span>
+      <span class="text-[14px] font-semibold mt-0.5 block" :class="style.meta">{{ metaValue }}</span>
     </div>
-  </div>
+  </header>
 </template>

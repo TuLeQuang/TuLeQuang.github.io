@@ -8,143 +8,146 @@
     "en": "EN"
   },
   "nav": {
-    "galaxy": "All About Me",
-    "builder": "The Builder (Dev {n}+ yrs)",
-    "transition": "The Pivot Story",
-    "analyst": "The Analyst (BA {n}+ yrs)",
-    "personalProjects": "Personal Projects",
+    "galaxy": "Profile",
+    "personalProjects": "SRS-Platform",
+    "projects": "Dual-Lens Work",
+    "domains": "8 Domains",
+    "career": "Career & Stack",
     "contact": "Contact",
     "cta": "Contact",
-    "builderShort": "The Builder",
-    "analystShort": "The Analyst",
-    "breadcrumbRoot": "Galaxy",
-    "clearFocus": "Clear focus",
-    "clearHighlight": "Clear highlight: {label}",
+    "builderShort": "Fullstack Tech",
+    "analystShort": "BA & Pre-sale",
+    "breadcrumbRoot": "Profile",
+    "clearFocus": "Clear filter",
+    "clearHighlight": "Filtered: {label}",
     "backToTop": "Back to top"
   },
   "common": {
     "years": "{n} yrs",
     "yearsApprox": "~{n} yrs",
-    "team": "Team {n}"
+    "team": "Team {n}",
+    "present": "Present"
   },
   "profile": {
-    "viewBuilder": "Explore The Builder track",
-    "viewAnalyst": "Explore The Analyst track",
-    "viewCv": "View CV"
+    "heroLine1": "One problem.",
+    "heroLine2": "Two lenses:",
+    "heroLine3": "Business & Systems.",
+    "viewCv": "View Online CV",
+    "downloadCv": "Download CV (PDF)",
+    "lensBa": "BA & Pre-sale Lens",
+    "lensTech": "Fullstack Tech Lens",
+    "credentialsHeading": "Education, Career & Honors"
   },
   "galaxy": {
-    "hint": "Click a node to explore related projects and skills",
+    "hint": "Select any company, key client, or award to filter matching projects",
     "satellites": {
-      "education": "Academic Foundation",
-      "tenures": "Corporate Tenures",
-      "accolades": "Key Accolades"
+      "education": "Education & Degree",
+      "tenures": "Work Experience",
+      "accolades": "Awards & Recognition"
     },
     "education": {
       "gpa": "GPA: {gpa}"
     },
-    "keyClients": "Key client: {names}",
-    "keyClientsLabel": "Key client:"
+    "keyClientsLabel": "Key clients:"
+  },
+  "dualLens": {
+    "title": "Every project, seen through two lenses",
+    "subtitle": "All 12 shipped projects in one unified catalog — placing business analysis & pre-sale decisions side-by-side with fullstack technical execution.",
+    "lensAll": "Both Lenses",
+    "lensBa": "BA & Pre-sale",
+    "lensTech": "Fullstack Tech",
+    "colBa": "BA & Pre-sale Lens",
+    "colBaSystem": "System Analysis & Leadership",
+    "colTech": "Fullstack Tech Lens",
+    "deliverablesLabel": "Deliverables:",
+    "stackLabel": "Stack:",
+    "showAll": "Show {n} more projects",
+    "showLess": "Collapse list",
+    "empty": "No projects match the current filter.",
+    "resetFilter": "Show all projects"
+  },
+  "domainsLedger": {
+    "title": "Fast adaptation across real-world domains",
+    "subtitle": "Each entry represents a domain analyzed or built in production — select any domain to filter the projects above.",
+    "count": "{n} project | {n} projects"
+  },
+  "career": {
+    "title": "Career evolution & core capability index",
+    "timelineHeading": "Career Timeline",
+    "skillsHeading": "Core Capability Index",
+    "skillsHint": "Select a skill group to highlight matching projects",
+    "trackBa": "BA / Pre-sale",
+    "trackTech": "Fullstack / Lead",
+    "deliverableKit": "Standard Deliverable Kit"
   },
   "builder": {
-    "eyebrow": "ENGINEERING ARCHIVE",
-    "title": "🔧 THE BUILDER",
-    "metaLabel": "Primary Tenures",
     "skills": {
       "frontend": "Frontend",
       "backend": "Backend",
-      "database": "Database & Data"
-    },
-    "skillToggle": "Click to toggle highlighting of projects using {label}",
-    "timelineTitle": "Engineering Milestones"
+      "database": "Database & Data",
+      "analysis": "Analysis & Specification (BA)"
+    }
   },
   "transition": {
-    "eyebrow": "The Strategic Evolution",
+    "eyebrow": "From Fullstack Builder to Business Analyst & Product Owner",
     "stats": {
-      "devYears": "Years Dev",
-      "baYears": "Years BA",
-      "projects": "Projects",
+      "devYears": "Years IT / Dev",
+      "baYears": "Years BA / Pre-sale",
+      "projects": "Shipped Projects",
       "domains": "Domains",
       "honors": "Honors"
     }
-  },
-  "analyst": {
-    "eyebrow": "SPECIFICATION & PRODUCT ARCHITECTURE",
-    "title": "📊 THE ANALYST",
-    "metaLabel": "Focus Areas",
-    "competencies": "BA Competencies & Deliverables",
-    "deliverableKit": "Standard Deliverable Kit",
-    "domainTitle": "Domain Coverage Matrix",
-    "domainCount": "{n} project | {n} projects",
-    "domainTotal": "Total projects contributed: {n}",
-    "timelineTitle": "BA Evolution Track",
-    "showCompetencies": "Show BA competencies",
-    "hideCompetencies": "Collapse"
   },
   "filters": {
     "all": "All ({n})"
   },
   "card": {
-    "viewDetails": "View Key Responsibilities & Deliverables",
+    "viewDetails": "Full responsibilities",
     "hideDetails": "Collapse",
-    "responsibilities": "Responsibilities",
+    "responsibilities": "Key Responsibilities",
     "deliverables": "Deliverables",
     "dualRole": "Dual Role: BA + Dev",
     "roleLine": "Role: {role}",
     "teamSize": "Team size: {n}",
     "clientOf": "{customer} · client of {company}",
-    "openDetails": "View project details",
+    "openDetails": "View details",
     "moreChips": "+{n}",
     "techStack": "Tech stack",
     "client": "Client"
   },
   "contact": {
     "eyebrow": "GET IN TOUCH",
-    "title": "🤝 Connect & Collaborate",
+    "title": "Connect & Collaborate",
     "direct": "Direct Coordinates",
     "profiles": "Profiles & Networks",
     "call": "Call {phone}",
     "downloadCv": "Download CV (PDF)",
+    "viewCvOnline": "View Online CV",
     "email": "Send email"
   },
   "footer": {
     "rights": "© {year} {name}. All rights reserved.",
-    "built": "Built with Vue.js & Tailwind CSS"
+    "built": "Vue.js & Tailwind CSS · Synced directly from CV data"
   },
   "mobileNav": {
     "profile": "Profile",
-    "analyst": "BA",
-    "builder": "Dev",
-    "personalProjects": "Projects",
+    "personalProjects": "SRS",
+    "projects": "Projects",
+    "career": "Career",
     "contact": "Contact",
     "menu": "Open menu",
     "menuTitle": "Navigation"
   },
   "hero": {
-    "ctaContact": "Contact me",
-    "ctaAnalyst": "See my BA work",
-    "scrollHint": "Swipe to explore",
-    "quickProfile": "Quick profile"
-  },
-  "strengths": {
-    "eyebrow": "WHY ME AS A BA",
-    "title": "Why hire me as a BA?"
-  },
-  "skillsMap": {
-    "title": "Skill map",
-    "tapHint": "Tap a tile to see details",
-    "viewProjects": "See related projects",
-    "hub": "Show skill links"
+    "ctaAnalyst": "Explore SRS-Platform"
   },
   "sheet": {
     "close": "Close",
     "dragHint": "Drag down to close"
   },
   "personalProjects": {
-    "eyebrow": "PERSONAL PROJECT",
-    "title": "🚀 Personal Projects",
-    "subtitle": "Independent products designed and built end-to-end to solve real-world workflow challenges.",
-    "badge": "Personal Project",
-    "highlights": "Key Highlights",
-    "visit": "Visit Website"
+    "badge": "Flagship Product",
+    "highlights": "Architecture & Key Highlights",
+    "visit": "Explore SRS-Platform"
   }
 }

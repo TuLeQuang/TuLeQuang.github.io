@@ -1,51 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
-  <defs>
-    <linearGradient id="bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0f172a" />
-      <stop offset="55%" stop-color="#172554" />
-      <stop offset="100%" stop-color="#3b0764" />
-    </linearGradient>
-    <linearGradient id="ring" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.9" />
-      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.55" />
-      <stop offset="100%" stop-color="#d2bbff" stop-opacity="0.95" />
-    </linearGradient>
-    <radialGradient id="glow" cx="50%" cy="45%" r="50%">
-      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.45" />
-      <stop offset="100%" stop-color="#2563eb" stop-opacity="0" />
-    </radialGradient>
-    <linearGradient id="letter-t" x1="11" y1="19" x2="31" y2="46" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ffffff" />
-      <stop offset="100%" stop-color="#dbeafe" />
-    </linearGradient>
-    <linearGradient id="letter-u" x1="36" y1="19" x2="52" y2="46" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#dbeafe" />
-      <stop offset="100%" stop-color="#d2bbff" />
-    </linearGradient>
-  </defs>
+  <!-- Obsidian Monograph Tile -->
+  <rect x="2" y="2" width="60" height="60" rx="6" fill="#121210" stroke="#2E2D29" stroke-width="2" />
 
-  <!-- Galactic squircle background -->
-  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)" stroke="url(#ring)" stroke-width="2" />
-  <circle cx="32" cy="30" r="24" fill="url(#glow)" />
+  <!-- Signature Dual-Lens Top Bar: Forest Pine (BA) + Burnt Sienna (Tech) -->
+  <path d="M8 2H32V8H2V8C2 4.686 4.686 2 8 2Z" fill="#1B4332" />
+  <path d="M32 2H56C59.314 2 62 4.686 62 8V8H32V2Z" fill="#A63D1F" />
+  <rect x="2" y="7.5" width="30" height="2.5" fill="#1B4332" />
+  <rect x="32" y="7.5" width="30" height="2.5" fill="#A63D1F" />
 
-  <!-- Subtle galaxy star accent -->
-  <path d="M51 10.5L51.9 13.1L54.5 14L51.9 14.9L51 17.5L50.1 14.9L47.5 14L50.1 13.1Z" fill="#ffb95f" opacity="0.95" />
-
-  <!-- Letter T (pure vector path, sharp at 16px) -->
+  <!-- Editorial Monogram "LT" (crisp pure vector paths, sharp down to 16x16px) -->
+  <!-- Letter L -->
   <path
-    d="M12.5 21.5H29.5M21 21.5V43.5"
-    stroke="url(#letter-t)"
-    stroke-width="5.6"
-    stroke-linecap="round"
-    stroke-linejoin="round"
+    d="M15 21H22.5M18.75 21V46H31.5V41.5"
+    stroke="#FAF9F6"
+    stroke-width="4.4"
+    stroke-linecap="square"
+    stroke-linejoin="miter"
   />
-
-  <!-- Letter U (pure vector path, sharp at 16px) -->
+  <!-- Letter T -->
   <path
-    d="M37.5 21.5V36.5C37.5 40.642 40.634 44 44.5 44C48.366 44 51.5 40.642 51.5 36.5V21.5"
-    stroke="url(#letter-u)"
-    stroke-width="5.6"
-    stroke-linecap="round"
-    stroke-linejoin="round"
+    d="M33.5 21H51.5M42.5 21V46M38.5 46H46.5"
+    stroke="#E5A06E"
+    stroke-width="4.4"
+    stroke-linecap="square"
+    stroke-linejoin="miter"
   />
 </svg>

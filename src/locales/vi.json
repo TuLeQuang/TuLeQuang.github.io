@@ -8,143 +8,146 @@
     "en": "EN"
   },
   "nav": {
-    "galaxy": "Hồ sơ của tôi",
-    "builder": "The Builder ({n}+ năm Dev)",
-    "transition": "The Pivot Story",
-    "analyst": "The Analyst ({n}+ năm BA)",
-    "personalProjects": "Dự án cá nhân",
+    "galaxy": "Hồ sơ",
+    "personalProjects": "SRS-Platform",
+    "projects": "Dự án hai lăng kính",
+    "domains": "8 Lĩnh vực",
+    "career": "Hành trình & Kỹ năng",
     "contact": "Liên hệ",
     "cta": "Liên hệ",
-    "builderShort": "The Builder",
-    "analystShort": "The Analyst",
-    "breadcrumbRoot": "Galaxy",
-    "clearFocus": "Bỏ chọn",
-    "clearHighlight": "Bỏ highlight: {label}",
+    "builderShort": "Fullstack Tech",
+    "analystShort": "BA & Pre-sale",
+    "breadcrumbRoot": "Hồ sơ",
+    "clearFocus": "Bỏ lọc",
+    "clearHighlight": "Đang lọc: {label}",
     "backToTop": "Lên đầu trang"
   },
   "common": {
     "years": "{n} năm",
     "yearsApprox": "~{n} năm",
-    "team": "Team {n}"
+    "team": "Team {n}",
+    "present": "Nay"
   },
   "profile": {
-    "viewBuilder": "Xem hành trình The Builder",
-    "viewAnalyst": "Xem hành trình The Analyst",
-    "viewCv": "Xem CV"
+    "heroLine1": "Một bài toán.",
+    "heroLine2": "Hai lăng kính:",
+    "heroLine3": "Nghiệp vụ & Hệ thống.",
+    "viewCv": "Xem CV trực tuyến",
+    "downloadCv": "Tải CV (PDF)",
+    "lensBa": "Lăng kính BA & Pre-sale",
+    "lensTech": "Lăng kính Fullstack Tech",
+    "credentialsHeading": "Học vấn, Công tác & Thành tựu"
   },
   "galaxy": {
-    "hint": "Click vào một node để xem dự án và kỹ năng liên quan",
+    "hint": "Chọn một công ty, khách hàng hoặc giải thưởng để lọc ngay dự án liên quan",
     "satellites": {
-      "education": "Học vấn",
-      "tenures": "Quá trình làm việc",
-      "accolades": "Thành tựu"
+      "education": "Học vấn & Bằng cấp",
+      "tenures": "Quá trình công tác",
+      "accolades": "Thành tựu đạt được"
     },
     "education": {
       "gpa": "GPA: {gpa}"
     },
-    "keyClients": "Khách hàng tiêu biểu: {names}",
-    "keyClientsLabel": "Khách hàng tiêu biểu:"
+    "keyClientsLabel": "Khách hàng lớn:"
+  },
+  "dualLens": {
+    "title": "Nhìn mỗi dự án qua cả hai lăng kính",
+    "subtitle": "Gộp toàn bộ 12 dự án thực chiến vào một danh mục duy nhất — đặt cạnh nhau giá trị phân tích nghiệp vụ/pre-sale và năng lực hiện thực hóa kỹ thuật.",
+    "lensAll": "Cả hai",
+    "lensBa": "BA & Pre-sale",
+    "lensTech": "Fullstack Tech",
+    "colBa": "Lăng kính BA & Pre-sale",
+    "colBaSystem": "Phân tích hệ thống & Quản trị",
+    "colTech": "Lăng kính Fullstack Tech",
+    "deliverablesLabel": "Đầu ra:",
+    "stackLabel": "Công nghệ:",
+    "showAll": "Xem thêm {n} dự án khác",
+    "showLess": "Thu gọn danh sách",
+    "empty": "Không có dự án phù hợp với bộ lọc hiện tại.",
+    "resetFilter": "Hiển thị tất cả dự án"
+  },
+  "domainsLedger": {
+    "title": "Học nhanh qua các lĩnh vực thực tế",
+    "subtitle": "Mỗi ô là một lĩnh vực đã trực tiếp phân tích hoặc xây dựng hệ thống — bấm vào bất kỳ lĩnh vực nào để lọc dự án phía trên.",
+    "count": "{n} dự án"
+  },
+  "career": {
+    "title": "Hành trình chuyển giao & Nền tảng kỹ năng",
+    "timelineHeading": "Dòng thời gian sự nghiệp",
+    "skillsHeading": "Danh mục năng lực cốt lõi",
+    "skillsHint": "Bấm vào một nhóm kỹ năng để lọc dự án sử dụng",
+    "trackBa": "BA / Pre-sale",
+    "trackTech": "Fullstack / Lead",
+    "deliverableKit": "Bộ deliverable chuẩn"
   },
   "builder": {
-    "eyebrow": "HỒ SƠ KỸ THUẬT",
-    "title": "🔧 THE BUILDER",
-    "metaLabel": "Công ty",
     "skills": {
       "frontend": "Frontend",
       "backend": "Backend",
-      "database": "Database & Dữ liệu"
-    },
-    "skillToggle": "Bấm để bật / tắt highlight dự án dùng {label}",
-    "timelineTitle": "Cột mốc kỹ thuật"
-  },
-  "transition": {
-    "eyebrow": "Bước chuyển chiến lược",
-    "stats": {
-      "devYears": "Năm Dev",
-      "baYears": "Năm BA",
-      "projects": "Dự án",
-      "domains": "Domain",
-      "honors": "Giải thưởng"
+      "database": "Database & Dữ liệu",
+      "analysis": "Phân tích & Đặc tả (BA)"
     }
   },
-  "analyst": {
-    "eyebrow": "ĐẶC TẢ & KIẾN TRÚC SẢN PHẨM",
-    "title": "📊 THE ANALYST",
-    "metaLabel": "Trọng tâm",
-    "competencies": "Năng lực BA & Deliverables",
-    "deliverableKit": "Bộ deliverable chuẩn",
-    "domainTitle": "Domain Coverage Matrix",
-    "domainCount": "{n} dự án",
-    "domainTotal": "Tổng số dự án đã tham gia: {n}",
-    "timelineTitle": "Hành trình BA",
-    "showCompetencies": "Xem năng lực BA",
-    "hideCompetencies": "Thu gọn"
+  "transition": {
+    "eyebrow": "Bước chuyển từ Dev lên BA & Project Owner",
+    "stats": {
+      "devYears": "Năm IT / Dev",
+      "baYears": "Năm BA / Pre-sale",
+      "projects": "Dự án thực chiến",
+      "domains": "Lĩnh vực",
+      "honors": "Giải thưởng"
+    }
   },
   "filters": {
     "all": "Tất cả ({n})"
   },
   "card": {
-    "viewDetails": "Xem trách nhiệm & deliverables",
+    "viewDetails": "Chi tiết trách nhiệm",
     "hideDetails": "Thu gọn",
-    "responsibilities": "Trách nhiệm",
-    "deliverables": "Deliverables",
-    "dualRole": "Dual Role: BA + Dev",
+    "responsibilities": "Trách nhiệm chính",
+    "deliverables": "Đầu ra (Deliverables)",
+    "dualRole": "Vai trò kép: BA + Dev",
     "roleLine": "Vai trò: {role}",
     "teamSize": "Quy mô team: {n}",
     "clientOf": "{customer} · khách hàng của {company}",
-    "openDetails": "Xem chi tiết dự án",
+    "openDetails": "Xem chi tiết",
     "moreChips": "+{n}",
     "techStack": "Công nghệ",
     "client": "Khách hàng"
   },
   "contact": {
     "eyebrow": "LIÊN HỆ",
-    "title": "🤝 Kết nối & Hợp tác",
-    "direct": "Thông tin liên hệ",
-    "profiles": "Mạng xã hội",
+    "title": "Kết nối & Hợp tác",
+    "direct": "Thông tin trực tiếp",
+    "profiles": "Hồ sơ & Mạng xã hội",
     "call": "Gọi {phone}",
     "downloadCv": "Tải CV (PDF)",
+    "viewCvOnline": "Xem bản CV trực tuyến",
     "email": "Gửi email"
   },
   "footer": {
     "rights": "© {year} {name}. Bảo lưu mọi quyền.",
-    "built": "Xây dựng bằng Vue.js & Tailwind CSS"
+    "built": "Vue.js & Tailwind CSS · Dữ liệu đồng bộ tự động từ CV"
   },
   "mobileNav": {
     "profile": "Hồ sơ",
-    "analyst": "BA",
-    "builder": "Dev",
-    "personalProjects": "Cá nhân",
+    "personalProjects": "SRS",
+    "projects": "Dự án",
+    "career": "Hành trình",
     "contact": "Liên hệ",
     "menu": "Mở menu",
     "menuTitle": "Điều hướng"
   },
   "hero": {
-    "ctaContact": "Liên hệ ngay",
-    "ctaAnalyst": "Xem năng lực BA",
-    "scrollHint": "Vuốt để khám phá",
-    "quickProfile": "Hồ sơ nhanh"
-  },
-  "strengths": {
-    "eyebrow": "WHY ME AS A BA",
-    "title": "Vì sao chọn tôi làm BA?"
-  },
-  "skillsMap": {
-    "title": "Bản đồ kỹ năng",
-    "tapHint": "Chạm vào 1 ô để xem chi tiết",
-    "viewProjects": "Xem dự án liên quan",
-    "hub": "Xem liên kết kỹ năng"
+    "ctaAnalyst": "Khám phá SRS-Platform"
   },
   "sheet": {
     "close": "Đóng",
     "dragHint": "Kéo xuống để đóng"
   },
   "personalProjects": {
-    "eyebrow": "DỰ ÁN CÁ NHÂN",
-    "title": "🚀 Personal Projects",
-    "subtitle": "Sản phẩm tự nghiên cứu, thiết kế và xây dựng độc lập nhằm giải quyết các bài toán thực tế.",
-    "badge": "Personal Project",
-    "highlights": "Điểm nổi bật",
-    "visit": "Xem sản phẩm"
+    "badge": "Sản phẩm tự xây",
+    "highlights": "Kiến trúc & Giá trị nổi bật",
+    "visit": "Xem chi tiết tại SRS-Platform"
   }
 }

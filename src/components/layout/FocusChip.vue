@@ -5,10 +5,6 @@ import { useFocus } from '@/composables/useFocus'
 import { scrollToSection, TRACK_SECTION } from '@/utils/sections'
 import { focusLabel } from '@/composables/useCv'
 
-/**
- * Mobile replacement for the header breadcrumb + "Clear highlight" pill: a chip floating above the
- * bottom nav. Tap the label to jump to the related track, tap ✕ (or swipe sideways) to clear.
- */
 const { t } = useI18n()
 const { focus, clear } = useFocus()
 const label = computed(() => focusLabel(focus.value))
@@ -36,21 +32,21 @@ const goToTrack = (): void => {
   >
     <div
       v-if="focus"
-      class="md:hidden fixed left-1/2 -translate-x-1/2 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-40 max-w-[calc(100vw-8.5rem)] inline-flex items-center rounded-full bg-primary-container/95 text-on-primary-container shadow-lg backdrop-blur-md"
+      class="md:hidden fixed left-1/2 -translate-x-1/2 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-40 max-w-[calc(100vw-6rem)] inline-flex items-center bg-pine text-ivory shadow-lg"
       @touchstart.passive="onTouchStart"
       @touchend="onTouchEnd"
     >
-      <button type="button" class="min-h-11 pl-space-md pr-space-xs inline-flex items-center gap-1 text-label-md font-semibold min-w-0" @click="goToTrack">
-        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_awesome</span>
+      <button type="button" class="min-h-11 pl-3.5 pr-1.5 inline-flex items-center gap-1.5 text-[13px] font-medium min-w-0" @click="goToTrack">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">filter_alt</span>
         <span class="truncate">{{ label }}</span>
       </button>
       <button
         type="button"
-        class="w-11 h-11 rounded-full flex items-center justify-center shrink-0"
+        class="w-11 h-11 flex items-center justify-center shrink-0 border-l border-ivory/20"
         :aria-label="t('nav.clearHighlight', { label })"
         @click="clear"
       >
-        <span class="material-symbols-outlined text-[18px]">close</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
       </button>
     </div>
   </Transition>

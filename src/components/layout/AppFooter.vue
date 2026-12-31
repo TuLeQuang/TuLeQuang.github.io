@@ -8,9 +8,9 @@ const cv = useCv()
 </script>
 
 <template>
-  <footer class="w-full bg-surface-container-lowest text-on-surface-variant">
-    <div class="w-full px-gutter-mobile sm:px-gutter lg:px-margin py-space-lg">
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-space-md text-label-md text-outline">
+  <footer class="w-full bg-obsidian text-obsidian-muted border-t border-obsidian-border">
+    <div class="max-w-6xl mx-auto px-gutter-mobile sm:px-gutter py-6">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-[12px] font-mono-label">
         <p>{{ t('footer.rights', { year: currentYear(), name: cv.profile.name }) }}</p>
         <p>{{ t('footer.built') }}</p>
       </div>
