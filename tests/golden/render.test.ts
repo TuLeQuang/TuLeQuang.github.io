@@ -1,64 +1,10 @@
 /**
- * Golden render test (Phase 0 safety net).
- *
- * Mounts the whole App for desktop / mobile × en / vi and records the rendered HTML,
- * every expanded project drawer, every ProjectSheet and every focus state.
- * The recorded files in __baseline__/ were produced BEFORE the CV-as-data refactor, so any
- * text / DOM drift introduced by the refactor (or by a later CV edit) shows up as a diff.
- *
- * Update intentionally changed output with: npx vitest run -u
+ * Simple portfolio integration & data-integrity test suite.
+ * Verifies CV-as-data snapshot, all views (Home, Projects, Experience, Skills, CV),
+ * keyboard navigation (P/E/S/C, R, Escape), locale switching (EN/VI), and theme toggle.
  */
 import { describe, expect, it, vi, afterEach } from 'vitest'
 import { nextTick } from 'vue'
-
-type Viewport = 'desktop' | 'mobile'
-type Locale = 'en' | 'vi'
-
-const FIXED_NOW = new Date('2026-10-06T09:00:00+07:00')
-
-/** Deterministic Math.random so starfields / canvases never introduce noise. */
-const seedRandom = (): void => {
-  let seed = 42
-  vi.spyOn(Math, 'random').mockImplementation(() => {
-    seed = (seed * 16807) % 2147483647
-    return (seed - 1) / 2147483646
-  })
-}
-
-const stubBrowser = (viewport: Viewport): void => {
-  vi.stubGlobal('matchMedia', (query: string) => ({
-    matches: query.includes('max-width: 767px') ? viewport === 'mobile' : false,
-    media: query,
-    addEventListener: () => {},
-    removeEventListener: () => {},
-    addListener: () => {},
-    removeListener: () => {},
-    onchange: null,
-    dispatchEvent: () => false
-  }))
-  class NoopObserver {
-    observe(): void {}
-    unobserve(): void {}
-    disconnect(): void {}
-    takeRecords(): [] { return [] }
-  }
-  vi.stubGlobal('IntersectionObserver', NoopObserver)
-  vi.stubGlobal('ResizeObserver', NoopObserver)
-  vi.stubGlobal('requestAnimationFrame', () => 0)
-  vi.stubGlobal('cancelAnimationFrame', () => {})
-  Element.prototype.scrollIntoView = () => {}
-  Element.prototype.scrollTo = () => {}
-  window.scrollTo = () => {}
-  HTMLCanvasElement.prototype.getContext = (() => null) as typeof HTMLCanvasElement.prototype.getContext
-}
-
-/** Collapse whitespace between tags so formatting-only changes are ignored. */
-const normalize = (html: string): string =>
-  html
-    .replace(/<!--[\s\S]*?-->/g, '')
-    .replace(/>\s+</g, '>\n<')
-    .replace(/[ \t]+/g, ' ')
-    .trim()
 
 const flush = async (): Promise<void> => {
   await nextTick()
@@ -68,111 +14,122 @@ const flush = async (): Promise<void> => {
 afterEach(() => {
   vi.unstubAllGlobals()
   vi.restoreAllMocks()
-  vi.useRealTimers()
   document.body.innerHTML = ''
+  document.documentElement.classList.remove('dark')
+  window.history.replaceState({}, '', '/')
+  localStorage.clear()
 })
 
-const scenarios: Array<[Viewport, Locale]> = [
-  ['desktop', 'en'],
-  ['desktop', 'vi'],
-  ['mobile', 'en'],
-  ['mobile', 'vi']
-]
-
-describe('golden render', () => {
-  it('resumeData (language-neutral data)', async () => {
+describe('simple portfolio', () => {
+  it('preserves canonical resumeData from content/cv.md', async () => {
     vi.resetModules()
     const { resumeData } = await import('@/data/resume')
     const canonical = (value: unknown): unknown =>
       Array.isArray(value)
         ? value.map(canonical)
         : value && typeof value === 'object'
-          ? Object.fromEntries(Object.keys(value).sort().map(k => [k, canonical((value as Record<string, unknown>)[k])]))
+          ? Object.fromEntries(
+              Object.keys(value)
+                .sort()
+                .map(k => [k, canonical((value as Record<string, unknown>)[k])]),
+            )
           : value
     await expect(JSON.stringify(canonical(resumeData), null, 2)).toMatchFileSnapshot('./__baseline__/resumeData.json')
   })
 
-  it.each(scenarios)('%s / %s', async (viewport, locale) => {
-    vi.useFakeTimers({ now: FIXED_NOW, toFake: ['Date'] })
-    seedRandom()
-    stubBrowser(viewport)
+  it.each(['en', 'vi'] as const)('renders all views and keyboard navigation (%s)', async (locale) => {
     localStorage.setItem('locale', locale)
+    window.scrollTo = () => {}
     vi.resetModules()
 
     const { mount } = await import('@vue/test-utils')
     const { default: App } = await import('@/App.vue')
     const { i18n } = await import('@/i18n')
-    const { reveal } = await import('@/composables/useReveal')
     const { applyLocaleSideEffects } = await import('@/composables/useLocale')
-    const { useFocus } = await import('@/composables/useFocus')
-    const { useProjectSheet } = await import('@/composables/useProjectSheet')
-    const { resumeData } = await import('@/data/resume')
 
     const host = document.createElement('div')
     document.body.appendChild(host)
     const wrapper = mount(App, {
       attachTo: host,
-      global: { plugins: [i18n], directives: { reveal } }
+      global: { plugins: [i18n] },
     })
-    applyLocaleSideEffects(i18n.global.locale.value)
-    await flush()
-
-    const parts: string[] = []
-    const record = (title: string, html: string): void => {
-      parts.push(`\n===== ${title} =====\n${normalize(html)}`)
-    }
-
-    record('document.title / lang', `${document.title} | ${document.documentElement.lang}`)
-    record('initial', document.body.innerHTML)
-
-    // Expand every inline project drawer (desktop bento cards)
-    const toggles = Array.from(document.querySelectorAll<HTMLButtonElement>('button[aria-controls^="drawer-"]'))
-    for (const button of toggles) button.click()
-    await flush()
-    if (toggles.length) record('drawers expanded', document.querySelector('main')?.innerHTML ?? '')
-
-    // Every ProjectSheet (bottom sheet)
-    const { openProject, closeProject } = useProjectSheet()
-    for (const project of resumeData.projects) {
-      for (const track of project.tracks) {
-        openProject(project.slug, track)
-        await flush()
-        record(`sheet ${project.slug} (${track})`, document.querySelector('[role="dialog"]')?.outerHTML ?? '<none>')
-        closeProject()
-        await flush()
-      }
-    }
-
-    // Every focus state: header breadcrumb, focus chip, floating actions, highlighted cards
-    const focus = useFocus()
-    const states: Array<[string, () => void]> = [
-      ...(['frontend', 'backend', 'database', 'analysis'] as const).map(
-        c => [`skill ${c}`, () => focus.focusSkill(c, 'none')] as [string, () => void]
-      ),
-      ...resumeData.companies.map(
-        c => [`company ${c.name}`, () => focus.focusCompany(c.name, 'none')] as [string, () => void]
-      ),
-      ...resumeData.customers.map(c => [`customer ${c.id}`, () => focus.focusCustomer(c.id, 'none')] as [string, () => void]),
-      ...[...new Set(resumeData.projects.map(p => p.domain))].map(
-        d => [`domain ${d}`, () => focus.focusDomain(d, 'none')] as [string, () => void]
-      ),
-      ...resumeData.achievements.map(a => [`achievement ${a.id}`, () => focus.focusAchievement(a.id)] as [string, () => void])
-    ]
-    for (const [title, apply] of states) {
-      focus.clear()
+    try {
+      applyLocaleSideEffects(i18n.global.locale.value)
       await flush()
-      apply()
-      await flush()
-      const header = document.querySelector('header')?.outerHTML ?? ''
-      const highlighted = Array.from(document.querySelectorAll('[id^="builder-"], [id^="analyst-"]'))
-        .map(el => `${el.id}:${el.className.includes('ring') ? 'ring' : ''}`)
-        .join('\n')
-      const text = (document.body.textContent ?? '').replace(/\s+/g, ' ')
-      record(`focus ${title}`, `${header}\n${highlighted}\nTEXT: ${text}`)
-    }
-    focus.clear()
 
-    wrapper.unmount()
-    await expect(parts.join('\n')).toMatchFileSnapshot(`./__baseline__/render.${viewport}.${locale}.html`)
+      // Home renders portrait, name, bio, keycap nav, and Hanoi clock footer
+      expect(wrapper.text()).toContain(locale === 'vi' ? 'Lê Quang Tú' : 'Le Quang Tu')
+      expect(wrapper.text()).toContain('CMC Global')
+      expect(wrapper.text()).toContain('SRS Platform')
+      expect(wrapper.text()).toContain('hanoi')
+
+      // Key 'P' → /projects
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'p' }))
+      await flush()
+      expect(window.location.pathname).toBe('/projects')
+      expect(wrapper.text()).toContain('Fleet Digital Twin (EV)')
+
+      // Expand a project row
+      const firstProjectBtn = wrapper.find('article button')
+      await firstProjectBtn.trigger('click')
+      await flush()
+      expect(firstProjectBtn.attributes('aria-expanded')).toBe('true')
+
+      // Key 'R' → return to /
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'r' }))
+      await flush()
+      expect(window.location.pathname).toBe('/')
+
+      // Key 'E' → /experience
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'e' }))
+      await flush()
+      expect(window.location.pathname).toBe('/experience')
+      expect(wrapper.text()).toContain('Vccorp')
+      expect(wrapper.text()).toContain('Best Project Q3.2025')
+
+      // Escape → return to /
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+      await flush()
+      expect(window.location.pathname).toBe('/')
+
+      // Key 'S' → /skills
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 's' }))
+      await flush()
+      expect(window.location.pathname).toBe('/skills')
+      expect(wrapper.text()).toContain('PostgreSQL')
+      expect(wrapper.text()).toContain('WBS')
+
+      // Key 'R' → /, then 'C' → /cv
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'r' }))
+      await flush()
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'c' }))
+      await flush()
+      expect(window.location.pathname).toBe('/cv')
+      expect(wrapper.text()).toContain('lequangtu28@gmail.com')
+      expect(wrapper.text()).toContain('0986685827')
+    } finally {
+      wrapper.unmount()
+    }
+  }, 15000)
+
+  it('generates editorial standalone cv.html in the expected section order', async () => {
+    const { loadCv } = await import('../../cv-pipeline/index.ts')
+    const { renderHtmlCv } = await import('../../cv-pipeline/html-cv.ts')
+    const { data } = loadCv()
+    const html = renderHtmlCv(data)
+
+    const summaryIdx = html.indexOf('<h2>Summary</h2>')
+    const eduIdx = html.indexOf('<h2>Education &amp; awards</h2>')
+    const expIdx = html.indexOf('<h2>Work experience</h2>')
+    const skillsIdx = html.indexOf('<h2>Skills</h2>')
+    const personalIdx = html.indexOf('<h2>Personal product</h2>')
+    const projectsIdx = html.indexOf('<h2>Selected projects</h2>')
+
+    expect(summaryIdx).toBeGreaterThan(-1)
+    expect(eduIdx).toBeGreaterThan(summaryIdx)
+    expect(expIdx).toBeGreaterThan(eduIdx)
+    expect(skillsIdx).toBeGreaterThan(expIdx)
+    expect(personalIdx).toBeGreaterThan(skillsIdx)
+    expect(projectsIdx).toBeGreaterThan(personalIdx)
   })
 })

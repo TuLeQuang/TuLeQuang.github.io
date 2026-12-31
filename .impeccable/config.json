@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-31T09:57:35.187Z",
+        "reason": "Matched reference site tuquet.com (unocss.config.ts specifies Inter)"
+      }
+    ]
+  }
+}

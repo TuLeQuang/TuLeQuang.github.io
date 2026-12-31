@@ -1,35 +1,41 @@
 <script setup lang="ts">
-import AppHeader from '@/components/layout/AppHeader.vue'
-import AppFooter from '@/components/layout/AppFooter.vue'
-import FloatingActions from '@/components/layout/FloatingActions.vue'
-import FocusChip from '@/components/layout/FocusChip.vue'
-import MobileBottomNav from '@/components/layout/MobileBottomNav.vue'
-import GalaxySection from '@/components/sections/GalaxySection.vue'
-import BuilderSection from '@/components/sections/BuilderSection.vue'
-import TransitionSection from '@/components/sections/TransitionSection.vue'
-import AnalystSection from '@/components/sections/AnalystSection.vue'
-import PersonalProjectsSection from '@/components/sections/PersonalProjectsSection.vue'
-import ContactSection from '@/components/sections/ContactSection.vue'
-import ProjectSheet from '@/components/timeline/ProjectSheet.vue'
+import { onMounted, onUnmounted } from 'vue'
+import { useRouter } from '@/composables/useRouter'
+import SiteFooter from '@/components/SiteFooter.vue'
+import HomeView from '@/views/HomeView.vue'
+import ProjectsView from '@/views/ProjectsView.vue'
+import ExperienceView from '@/views/ExperienceView.vue'
+import SkillsView from '@/views/SkillsView.vue'
+import CvView from '@/views/CvView.vue'
+
+const { route, navigate } = useRouter()
+
+const onKeydown = (e: KeyboardEvent): void => {
+  if (e.defaultPrevented) return
+  if (e.key !== 'Escape') return
+  const active = document.activeElement as HTMLElement | null
+  if (active && (['INPUT', 'TEXTAREA', 'SELECT'].includes(active.tagName) || active.isContentEditable)) {
+    return
+  }
+  if (route.value !== '/') {
+    e.preventDefault()
+    navigate('/')
+  }
+}
+
+onMounted(() => window.addEventListener('keydown', onKeydown))
+onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 </script>
 
 <template>
-  <AppHeader />
-  <main class="w-full pt-14 md:pt-20 bg-background">
-    <!-- Mobile is BA-first (Q-M3): Galaxy → Analyst → Transition → Builder → Contact. Desktop keeps DOM order. -->
-    <div class="flex flex-col w-full">
-      <GalaxySection class="max-md:order-1" />
-      <BuilderSection class="max-md:order-4" />
-      <TransitionSection class="max-md:order-3" />
-      <AnalystSection class="max-md:order-2" />
-      <PersonalProjectsSection class="max-md:order-5" />
-      <ContactSection class="max-md:order-6" />
-    </div>
-  </main>
-  <!-- Mobile: leave room for the fixed bottom nav (h-16 + safe area) -->
-  <AppFooter class="max-md:pb-[calc(4rem+env(safe-area-inset-bottom))]" />
-  <FloatingActions />
-  <FocusChip />
-  <MobileBottomNav />
-  <ProjectSheet />
+  <div class="min-h-screen flex flex-col bg-[var(--c-bg)]">
+    <main class="flex-1 w-full px-6 pt-12 sm:pt-20 pb-10 overflow-x-hidden">
+      <HomeView v-if="route === '/'" />
+      <ProjectsView v-else-if="route === '/projects'" />
+      <ExperienceView v-else-if="route === '/experience'" />
+      <SkillsView v-else-if="route === '/skills'" />
+      <CvView v-else-if="route === '/cv'" />
+    </main>
+    <SiteFooter />
+  </div>
 </template>

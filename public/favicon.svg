@@ -1,51 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <defs>
-    <linearGradient id="bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0f172a" />
-      <stop offset="55%" stop-color="#172554" />
-      <stop offset="100%" stop-color="#3b0764" />
+    <linearGradient id="bgLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#292524" />
+      <stop offset="100%" stop-color="#141210" />
     </linearGradient>
-    <linearGradient id="ring" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.9" />
-      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.55" />
-      <stop offset="100%" stop-color="#d2bbff" stop-opacity="0.95" />
-    </linearGradient>
-    <radialGradient id="glow" cx="50%" cy="45%" r="50%">
-      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.45" />
-      <stop offset="100%" stop-color="#2563eb" stop-opacity="0" />
-    </radialGradient>
-    <linearGradient id="letter-t" x1="11" y1="19" x2="31" y2="46" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ffffff" />
-      <stop offset="100%" stop-color="#dbeafe" />
-    </linearGradient>
-    <linearGradient id="letter-u" x1="36" y1="19" x2="52" y2="46" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#dbeafe" />
-      <stop offset="100%" stop-color="#d2bbff" />
+    <linearGradient id="bgDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#faf8f4" />
+      <stop offset="100%" stop-color="#ebe6dc" />
     </linearGradient>
   </defs>
-
-  <!-- Galactic squircle background -->
-  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)" stroke="url(#ring)" stroke-width="2" />
-  <circle cx="32" cy="30" r="24" fill="url(#glow)" />
-
-  <!-- Subtle galaxy star accent -->
-  <path d="M51 10.5L51.9 13.1L54.5 14L51.9 14.9L51 17.5L50.1 14.9L47.5 14L50.1 13.1Z" fill="#ffb95f" opacity="0.95" />
-
-  <!-- Letter T (pure vector path, sharp at 16px) -->
-  <path
-    d="M12.5 21.5H29.5M21 21.5V43.5"
-    stroke="url(#letter-t)"
-    stroke-width="5.6"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
-
-  <!-- Letter U (pure vector path, sharp at 16px) -->
-  <path
-    d="M37.5 21.5V36.5C37.5 40.642 40.634 44 44.5 44C48.366 44 51.5 40.642 51.5 36.5V21.5"
-    stroke="url(#letter-u)"
-    stroke-width="5.6"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
+  <style>
+    .bg { fill: url(#bgLight); }
+    .fg { stroke: #faf8f4; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: url(#bgDark); }
+      .fg { stroke: #1c1917; }
+    }
+  </style>
+  <rect class="bg" width="32" height="32" rx="7" />
+  <g class="fg" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6.8 11H15M10.9 11V21.2" />
+    <path d="M18.2 11V17.4C18.2 19.6 19.9 21.3 22 21.3C24.1 21.3 25.8 19.6 25.8 17.4V11" />
+  </g>
 </svg>

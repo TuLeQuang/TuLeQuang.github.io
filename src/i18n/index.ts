@@ -3,7 +3,7 @@ import en from '@/locales/en.json'
 import vi from '@/locales/vi.json'
 import type { Locale } from '@/types'
 
-/** Message schema follows en.json — vi.json must keep the same keys (checked in Phase 6). */
+/** Message schema follows en.json — vi.json must keep the same keys. */
 export type MessageSchema = typeof en
 
 export const SUPPORTED_LOCALES: Locale[] = ['en', 'vi']
@@ -12,9 +12,13 @@ export const LOCALE_STORAGE_KEY = 'locale'
 const isLocale = (value: unknown): value is Locale =>
   typeof value === 'string' && (SUPPORTED_LOCALES as string[]).includes(value)
 
-/** localStorage first; defaults to 'en' on first access. */
+/** Query param (?lang=vi|en) first, then localStorage, fallback 'en'. */
 export const detectInitialLocale = (): Locale => {
   try {
+    if (typeof window !== 'undefined') {
+      const queryLang = new URLSearchParams(window.location.search).get('lang')?.trim().toLowerCase()
+      if (isLocale(queryLang)) return queryLang
+    }
     const stored = localStorage.getItem(LOCALE_STORAGE_KEY)
     if (isLocale(stored)) return stored
   } catch {
@@ -27,5 +31,5 @@ export const i18n = createI18n<[MessageSchema], Locale, false>({
   legacy: false,
   locale: detectInitialLocale(),
   fallbackLocale: 'en',
-  messages: { en, vi }
+  messages: { en, vi },
 })

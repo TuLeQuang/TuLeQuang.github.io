@@ -1,150 +1,128 @@
 {
   "meta": {
-    "title": "{name} {'|'} Portfolio"
+    "title": "{name}"
   },
   "lang": {
     "switch": "Switch language",
     "vi": "VI",
     "en": "EN"
   },
+  "theme": {
+    "toggle": "Toggle color scheme"
+  },
   "nav": {
-    "galaxy": "All About Me",
-    "builder": "The Builder (Dev {n}+ yrs)",
-    "transition": "The Pivot Story",
-    "analyst": "The Analyst (BA {n}+ yrs)",
-    "personalProjects": "Personal Projects",
-    "contact": "Contact",
-    "cta": "Contact",
-    "builderShort": "The Builder",
-    "analystShort": "The Analyst",
-    "breadcrumbRoot": "Galaxy",
-    "clearFocus": "Clear focus",
-    "clearHighlight": "Clear highlight: {label}",
-    "backToTop": "Back to top"
+    "return": "return",
+    "onThisSite": "On this site",
+    "projects": "Projects",
+    "projectsDesc": "Enterprise & personal products",
+    "experience": "Experience",
+    "experienceDesc": "Companies, clients & milestones",
+    "skills": "Skills",
+    "skillsDesc": "Tech stack & BA toolkit",
+    "cv": "CV",
+    "cvDesc": "Full resume & printable PDF"
   },
-  "common": {
-    "years": "{n} yrs",
-    "yearsApprox": "~{n} yrs",
-    "team": "Team {n}"
+  "home": {
+    "currentlyAt": "I currently work at",
+    "asRole": "as a Software Engineer & Business Analyst, delivering solutions for",
+    "andClient": " EV Fleet Digital Twin and",
+    "alongside": " supply-chain logistics, alongside internal CRM, AI, and logistics platforms.",
+    "beforeThat": "Before that, I spent 4+ years at",
+    "buildingAdtech": "building and leading AdTech and web analytics platforms.",
+    "alsoBuild": "I also build",
+    "srsDesc": ", an AI-powered SRS management suite for Business Analysts.",
+    "findMeOn": "Find me on",
+    "or": "or"
   },
-  "profile": {
-    "viewBuilder": "Explore The Builder track",
-    "viewAnalyst": "Explore The Analyst track",
-    "viewCv": "View CV"
+  "projects": {
+    "title": "Projects",
+    "subtitle": "Things I’ve built, analyzed, and shipped.",
+    "personalHeading": "Personal product",
+    "enterpriseHeading": "Enterprise delivery",
+    "live": "live",
+    "filterAll": "All",
+    "filterAnalyst": "BA & Analysis",
+    "filterBuilder": "Engineering",
+    "team": "Team {n}",
+    "responsibilities": "Key responsibilities",
+    "deliverables": "Deliverables",
+    "techStack": "Tech stack",
+    "highlights": "Highlights",
+    "details": "details",
+    "hide": "hide",
+    "viewExperiencePrefix": "Companies & career timeline:",
+    "viewExperienceLink": "view experience →"
   },
-  "galaxy": {
-    "hint": "Click a node to explore related projects and skills",
-    "satellites": {
-      "education": "Academic Foundation",
-      "tenures": "Corporate Tenures",
-      "accolades": "Key Accolades"
-    },
-    "education": {
-      "gpa": "GPA: {gpa}"
-    },
-    "keyClients": "Key client: {names}",
-    "keyClientsLabel": "Key client:"
+  "experience": {
+    "title": "Experience",
+    "subtitle": "Companies I’ve worked with, key clients, and career milestones.",
+    "companiesHeading": "Companies",
+    "present": "Present",
+    "keyClients": "Key clients:",
+    "milestonesHeading": "Milestones",
+    "trackAnalyst": "Business Analyst",
+    "trackBuilder": "Software Engineer",
+    "educationHeading": "Education & recognition",
+    "gpa": "GPA {gpa}"
   },
-  "builder": {
-    "eyebrow": "ENGINEERING ARCHIVE",
-    "title": "🔧 THE BUILDER",
-    "metaLabel": "Primary Tenures",
-    "skills": {
+  "skills": {
+    "title": "Skills",
+    "subtitle": "Engineering foundation, BA deliverables, and domains covered.",
+    "strengthsHeading": "BA & technical bridge",
+    "deliverablesHeading": "Standard BA deliverable kit",
+    "domainsHeading": "Domains covered",
+    "stackHeading": "Technical & analysis stack",
+    "projectCount": "{n} project | {n} projects",
+    "years": "{n} yr | {n} yrs",
+    "categories": {
+      "analysis": "Analysis & Specification",
       "frontend": "Frontend",
       "backend": "Backend",
       "database": "Database & Data"
-    },
-    "skillToggle": "Click to toggle highlighting of projects using {label}",
-    "timelineTitle": "Engineering Milestones"
-  },
-  "transition": {
-    "eyebrow": "The Strategic Evolution",
-    "stats": {
-      "devYears": "Years Dev",
-      "baYears": "Years BA",
-      "projects": "Projects",
-      "domains": "Domains",
-      "honors": "Honors"
     }
   },
-  "analyst": {
-    "eyebrow": "SPECIFICATION & PRODUCT ARCHITECTURE",
-    "title": "📊 THE ANALYST",
-    "metaLabel": "Focus Areas",
-    "competencies": "BA Competencies & Deliverables",
-    "deliverableKit": "Standard Deliverable Kit",
-    "domainTitle": "Domain Coverage Matrix",
-    "domainCount": "{n} project | {n} projects",
-    "domainTotal": "Total projects contributed: {n}",
-    "timelineTitle": "BA Evolution Track",
-    "showCompetencies": "Show BA competencies",
-    "hideCompetencies": "Collapse"
-  },
-  "filters": {
-    "all": "All ({n})"
-  },
-  "card": {
-    "viewDetails": "View Key Responsibilities & Deliverables",
-    "hideDetails": "Collapse",
-    "responsibilities": "Responsibilities",
+  "cv": {
+    "title": "Curriculum Vitae",
+    "lastUpdated": "Last updated: {date}",
+    "downloadPdfHeading": "Download PDF",
+    "downloadVi": "Download PDF (VI)",
+    "downloadEn": "Download PDF (EN)",
+    "copyLinkHeading": "Copy CV link",
+    "copyCvVi": "Copy CV link (VI)",
+    "copyCvEn": "Copy CV link (EN)",
+    "copiedCvLink": "Copied {lang} link",
+    "moreDownloadOptions": "More PDF download options",
+    "moreCopyOptions": "More copy link options",
+    "copyLink": "Copy CV Link",
+    "phone": "Phone",
+    "email": "Email",
+    "location": "Location",
+    "website": "Website",
+    "summaryHeading": "Summary",
+    "skillsHeading": "Skills",
+    "experienceHeading": "Work experience",
+    "personalHeading": "Personal product",
+    "projectsHeading": "Selected projects",
+    "educationHeading": "Education & awards",
+    "table": {
+      "domain": "Area",
+      "technologies": "Skills & tools",
+      "from": "From",
+      "to": "To",
+      "company": "Company",
+      "position": "Role",
+      "scope": "Key scope",
+      "period": "Period",
+      "org": "Organization / School",
+      "detail": "Award / Major"
+    },
+    "role": "Role",
+    "team": "Team",
     "deliverables": "Deliverables",
-    "dualRole": "Dual Role: BA + Dev",
-    "roleLine": "Role: {role}",
-    "teamSize": "Team size: {n}",
-    "clientOf": "{customer} · client of {company}",
-    "openDetails": "View project details",
-    "moreChips": "+{n}",
-    "techStack": "Tech stack",
-    "client": "Client"
-  },
-  "contact": {
-    "eyebrow": "GET IN TOUCH",
-    "title": "🤝 Connect & Collaborate",
-    "direct": "Direct Coordinates",
-    "profiles": "Profiles & Networks",
-    "call": "Call {phone}",
-    "downloadCv": "Download CV (PDF)",
-    "email": "Send email"
+    "tech": "Tech",
+    "present": "Present"
   },
   "footer": {
-    "rights": "© {year} {name}. All rights reserved.",
-    "built": "Built with Vue.js & Tailwind CSS"
-  },
-  "mobileNav": {
-    "profile": "Profile",
-    "analyst": "BA",
-    "builder": "Dev",
-    "personalProjects": "Projects",
-    "contact": "Contact",
-    "menu": "Open menu",
-    "menuTitle": "Navigation"
-  },
-  "hero": {
-    "ctaContact": "Contact me",
-    "ctaAnalyst": "See my BA work",
-    "scrollHint": "Swipe to explore",
-    "quickProfile": "Quick profile"
-  },
-  "strengths": {
-    "eyebrow": "WHY ME AS A BA",
-    "title": "Why hire me as a BA?"
-  },
-  "skillsMap": {
-    "title": "Skill map",
-    "tapHint": "Tap a tile to see details",
-    "viewProjects": "See related projects",
-    "hub": "Show skill links"
-  },
-  "sheet": {
-    "close": "Close",
-    "dragHint": "Drag down to close"
-  },
-  "personalProjects": {
-    "eyebrow": "PERSONAL PROJECT",
-    "title": "🚀 Personal Projects",
-    "subtitle": "Independent products designed and built end-to-end to solve real-world workflow challenges.",
-    "badge": "Personal Project",
-    "highlights": "Key Highlights",
-    "visit": "Visit Website"
+    "city": "hanoi"
   }
 }

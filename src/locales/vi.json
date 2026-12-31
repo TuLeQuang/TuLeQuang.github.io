@@ -1,150 +1,128 @@
 {
   "meta": {
-    "title": "{name} {'|'} Portfolio"
+    "title": "{name}"
   },
   "lang": {
     "switch": "Chuyển ngôn ngữ",
     "vi": "VI",
     "en": "EN"
   },
+  "theme": {
+    "toggle": "Đổi giao diện sáng / tối"
+  },
   "nav": {
-    "galaxy": "Hồ sơ của tôi",
-    "builder": "The Builder ({n}+ năm Dev)",
-    "transition": "The Pivot Story",
-    "analyst": "The Analyst ({n}+ năm BA)",
-    "personalProjects": "Dự án cá nhân",
-    "contact": "Liên hệ",
-    "cta": "Liên hệ",
-    "builderShort": "The Builder",
-    "analystShort": "The Analyst",
-    "breadcrumbRoot": "Galaxy",
-    "clearFocus": "Bỏ chọn",
-    "clearHighlight": "Bỏ highlight: {label}",
-    "backToTop": "Lên đầu trang"
+    "return": "quay lại",
+    "onThisSite": "Trên trang này",
+    "projects": "Dự án",
+    "projectsDesc": "Sản phẩm doanh nghiệp & dự án cá nhân",
+    "experience": "Kinh nghiệm",
+    "experienceDesc": "Doanh nghiệp, khách hàng & cột mốc",
+    "skills": "Kỹ năng",
+    "skillsDesc": "Năng lực kỹ thuật & bộ công cụ BA",
+    "cv": "CV",
+    "cvDesc": "Hồ sơ đầy đủ & in / xuất PDF"
   },
-  "common": {
+  "home": {
+    "currentlyAt": "Mình đang làm việc tại",
+    "asRole": "với vai trò Software Engineer & Business Analyst, triển khai các giải pháp cho hệ thống Digital Twin xe điện",
+    "andClient": " và nền tảng logistics chuỗi cung ứng",
+    "alongside": ", đồng thời phát triển các hệ thống CRM, AI và vận tải.",
+    "beforeThat": "Trước đó, mình có hơn 4 năm tại",
+    "buildingAdtech": "xây dựng và dẫn dắt các nền tảng AdTech và đo lường quảng cáo.",
+    "alsoBuild": "Mình cũng tự phát triển",
+    "srsDesc": ", bộ công cụ quản trị SRS tích hợp AI dành cho Business Analyst.",
+    "findMeOn": "Kết nối qua",
+    "or": "hoặc"
+  },
+  "projects": {
+    "title": "Dự án",
+    "subtitle": "Những sản phẩm đã xây dựng, phân tích và triển khai.",
+    "personalHeading": "Sản phẩm cá nhân",
+    "enterpriseHeading": "Dự án doanh nghiệp",
+    "live": "live",
+    "filterAll": "Tất cả",
+    "filterAnalyst": "BA & Phân tích",
+    "filterBuilder": "Kỹ thuật",
+    "team": "Team {n}",
+    "responsibilities": "Trách nhiệm chính",
+    "deliverables": "Deliverables",
+    "techStack": "Công nghệ",
+    "highlights": "Điểm nổi bật",
+    "details": "chi tiết",
+    "hide": "thu gọn",
+    "viewExperiencePrefix": "Doanh nghiệp & hành trình sự nghiệp:",
+    "viewExperienceLink": "xem kinh nghiệm →"
+  },
+  "experience": {
+    "title": "Kinh nghiệm",
+    "subtitle": "Các doanh nghiệp đã đồng hành, khách hàng tiêu biểu và cột mốc nghề nghiệp.",
+    "companiesHeading": "Doanh nghiệp",
+    "present": "Hiện tại",
+    "keyClients": "Khách hàng tiêu biểu:",
+    "milestonesHeading": "Cột mốc",
+    "trackAnalyst": "Business Analyst",
+    "trackBuilder": "Software Engineer",
+    "educationHeading": "Học vấn & giải thưởng",
+    "gpa": "GPA {gpa}"
+  },
+  "skills": {
+    "title": "Kỹ năng",
+    "subtitle": "Nền tảng kỹ thuật, bộ tài liệu BA và các lĩnh vực đã triển khai.",
+    "strengthsHeading": "Cầu nối BA & kỹ thuật",
+    "deliverablesHeading": "Bộ tài liệu BA chuẩn",
+    "domainsHeading": "Lĩnh vực đã triển khai",
+    "stackHeading": "Năng lực kỹ thuật & phân tích",
+    "projectCount": "{n} dự án",
     "years": "{n} năm",
-    "yearsApprox": "~{n} năm",
-    "team": "Team {n}"
-  },
-  "profile": {
-    "viewBuilder": "Xem hành trình The Builder",
-    "viewAnalyst": "Xem hành trình The Analyst",
-    "viewCv": "Xem CV"
-  },
-  "galaxy": {
-    "hint": "Click vào một node để xem dự án và kỹ năng liên quan",
-    "satellites": {
-      "education": "Học vấn",
-      "tenures": "Quá trình làm việc",
-      "accolades": "Thành tựu"
-    },
-    "education": {
-      "gpa": "GPA: {gpa}"
-    },
-    "keyClients": "Khách hàng tiêu biểu: {names}",
-    "keyClientsLabel": "Khách hàng tiêu biểu:"
-  },
-  "builder": {
-    "eyebrow": "HỒ SƠ KỸ THUẬT",
-    "title": "🔧 THE BUILDER",
-    "metaLabel": "Công ty",
-    "skills": {
+    "categories": {
+      "analysis": "Phân tích & Đặc tả",
       "frontend": "Frontend",
       "backend": "Backend",
-      "database": "Database & Dữ liệu"
-    },
-    "skillToggle": "Bấm để bật / tắt highlight dự án dùng {label}",
-    "timelineTitle": "Cột mốc kỹ thuật"
-  },
-  "transition": {
-    "eyebrow": "Bước chuyển chiến lược",
-    "stats": {
-      "devYears": "Năm Dev",
-      "baYears": "Năm BA",
-      "projects": "Dự án",
-      "domains": "Domain",
-      "honors": "Giải thưởng"
+      "database": "Cơ sở dữ liệu"
     }
   },
-  "analyst": {
-    "eyebrow": "ĐẶC TẢ & KIẾN TRÚC SẢN PHẨM",
-    "title": "📊 THE ANALYST",
-    "metaLabel": "Trọng tâm",
-    "competencies": "Năng lực BA & Deliverables",
-    "deliverableKit": "Bộ deliverable chuẩn",
-    "domainTitle": "Domain Coverage Matrix",
-    "domainCount": "{n} dự án",
-    "domainTotal": "Tổng số dự án đã tham gia: {n}",
-    "timelineTitle": "Hành trình BA",
-    "showCompetencies": "Xem năng lực BA",
-    "hideCompetencies": "Thu gọn"
-  },
-  "filters": {
-    "all": "Tất cả ({n})"
-  },
-  "card": {
-    "viewDetails": "Xem trách nhiệm & deliverables",
-    "hideDetails": "Thu gọn",
-    "responsibilities": "Trách nhiệm",
+  "cv": {
+    "title": "Hồ sơ năng lực",
+    "lastUpdated": "Cập nhật: {date}",
+    "downloadPdfHeading": "Tải xuống PDF",
+    "downloadVi": "Tải PDF (Tiếng Việt)",
+    "downloadEn": "Tải PDF (English)",
+    "copyLinkHeading": "Sao chép link CV",
+    "copyCvVi": "Link CV (Tiếng Việt)",
+    "copyCvEn": "Link CV (English)",
+    "copiedCvLink": "Đã chép link ({lang})",
+    "moreDownloadOptions": "Tùy chọn tải PDF",
+    "moreCopyOptions": "Tùy chọn sao chép link CV",
+    "copyLink": "Sao chép link CV",
+    "phone": "Điện thoại",
+    "email": "Email",
+    "location": "Địa điểm",
+    "website": "Website",
+    "summaryHeading": "Tóm tắt",
+    "skillsHeading": "Kỹ năng chuyên môn",
+    "experienceHeading": "Kinh nghiệm làm việc",
+    "personalHeading": "Dự án cá nhân",
+    "projectsHeading": "Dự án tiêu biểu",
+    "educationHeading": "Học vấn & giải thưởng",
+    "table": {
+      "domain": "Nhóm kỹ năng",
+      "technologies": "Công nghệ & công cụ",
+      "from": "Từ",
+      "to": "Đến",
+      "company": "Doanh nghiệp",
+      "position": "Vị trí",
+      "scope": "Phạm vi chính",
+      "period": "Thời gian",
+      "org": "Tổ chức / Trường",
+      "detail": "Giải thưởng / Chuyên ngành"
+    },
+    "role": "Vai trò",
+    "team": "Quy mô",
     "deliverables": "Deliverables",
-    "dualRole": "Dual Role: BA + Dev",
-    "roleLine": "Vai trò: {role}",
-    "teamSize": "Quy mô team: {n}",
-    "clientOf": "{customer} · khách hàng của {company}",
-    "openDetails": "Xem chi tiết dự án",
-    "moreChips": "+{n}",
-    "techStack": "Công nghệ",
-    "client": "Khách hàng"
-  },
-  "contact": {
-    "eyebrow": "LIÊN HỆ",
-    "title": "🤝 Kết nối & Hợp tác",
-    "direct": "Thông tin liên hệ",
-    "profiles": "Mạng xã hội",
-    "call": "Gọi {phone}",
-    "downloadCv": "Tải CV (PDF)",
-    "email": "Gửi email"
+    "tech": "Công nghệ",
+    "present": "Hiện tại"
   },
   "footer": {
-    "rights": "© {year} {name}. Bảo lưu mọi quyền.",
-    "built": "Xây dựng bằng Vue.js & Tailwind CSS"
-  },
-  "mobileNav": {
-    "profile": "Hồ sơ",
-    "analyst": "BA",
-    "builder": "Dev",
-    "personalProjects": "Cá nhân",
-    "contact": "Liên hệ",
-    "menu": "Mở menu",
-    "menuTitle": "Điều hướng"
-  },
-  "hero": {
-    "ctaContact": "Liên hệ ngay",
-    "ctaAnalyst": "Xem năng lực BA",
-    "scrollHint": "Vuốt để khám phá",
-    "quickProfile": "Hồ sơ nhanh"
-  },
-  "strengths": {
-    "eyebrow": "WHY ME AS A BA",
-    "title": "Vì sao chọn tôi làm BA?"
-  },
-  "skillsMap": {
-    "title": "Bản đồ kỹ năng",
-    "tapHint": "Chạm vào 1 ô để xem chi tiết",
-    "viewProjects": "Xem dự án liên quan",
-    "hub": "Xem liên kết kỹ năng"
-  },
-  "sheet": {
-    "close": "Đóng",
-    "dragHint": "Kéo xuống để đóng"
-  },
-  "personalProjects": {
-    "eyebrow": "DỰ ÁN CÁ NHÂN",
-    "title": "🚀 Personal Projects",
-    "subtitle": "Sản phẩm tự nghiên cứu, thiết kế và xây dựng độc lập nhằm giải quyết các bài toán thực tế.",
-    "badge": "Personal Project",
-    "highlights": "Điểm nổi bật",
-    "visit": "Xem sản phẩm"
+    "city": "hanoi"
   }
 }

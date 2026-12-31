@@ -1,257 +1,708 @@
 @import 'tailwindcss';
 
+/* Class-based dark mode (html.dark) for Tailwind CSS v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ==========================================================
-   Design tokens — "Galactic Editorial" (Stitch), Tailwind v4
-   Converted from the v3 `tailwind.config` in design/code.html
+   Exact Design Tokens from tuquet.com (main.css + unocss.config.ts)
    ========================================================== */
-@theme {
-  /* Fonts */
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+:root {
+  --c-bg: #faf8f4;
+  --c-scrollbar: #e6e1d6;
+  --c-scrollbar-hover: #c9c2b2;
+  --spacing: 0.25rem;
+  --prose-max-width: 56rem;
+  --background: 40 33% 97%;
+  --foreground: 28 10% 10%;
+  --card: 40 38% 98.5%;
+  --card-foreground: 28 10% 10%;
+  --popover: 40 38% 98.5%;
+  --popover-foreground: 28 10% 10%;
+  --primary: 28 10% 13%;
+  --primary-foreground: 40 33% 97%;
+  --secondary: 38 22% 92.5%;
+  --secondary-foreground: 28 10% 12%;
+  --muted: 38 22% 92.5%;
+  --muted-foreground: 30 6% 45%;
+  --accent: 38 24% 91.5%;
+  --accent-foreground: 28 10% 12%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 40 33% 97%;
+  --border: 36 16% 87%;
+  --input: 36 16% 87%;
+  --ring: 28 10% 13%;
+  --radius: 0.5rem;
+  color-scheme: light;
+}
 
-  /* ---------- Colors: dark surfaces (Material) ---------- */
-  --color-background: #0b1326;
-  --color-on-background: #dae2fd;
-  --color-surface: #0b1326;
-  --color-surface-dim: #0b1326;
-  --color-surface-bright: #31394d;
-  --color-surface-tint: #b4c5ff;
-  --color-surface-variant: #2d3449;
-  --color-surface-container-lowest: #060e20;
-  --color-surface-container-low: #131b2e;
-  --color-surface-container: #171f33;
-  --color-surface-container-high: #222a3d;
-  --color-surface-container-highest: #2d3449;
-  --color-on-surface: #dae2fd;
-  --color-on-surface-variant: #c3c6d7;
-  --color-inverse-surface: #dae2fd;
-  --color-inverse-on-surface: #283044;
-  --color-outline: #8d90a0;
-  --color-outline-variant: #434655;
-  --color-galaxy-bg-to: #1e293b;
+html.dark {
+  --c-bg: #0a0a0a;
+  --c-scrollbar: #1a1a1a;
+  --c-scrollbar-hover: #2a2a2a;
+  --background: 0 0% 4%;
+  --foreground: 0 0% 93%;
+  --card: 240 6% 7%;
+  --card-foreground: 0 0% 93%;
+  --popover: 240 6% 7%;
+  --popover-foreground: 0 0% 93%;
+  --primary: 0 0% 93%;
+  --primary-foreground: 240 5.9% 10%;
+  --secondary: 240 4% 14%;
+  --secondary-foreground: 0 0% 93%;
+  --muted: 240 4% 14%;
+  --muted-foreground: 240 5% 60%;
+  --accent: 240 4% 14%;
+  --accent-foreground: 0 0% 93%;
+  --destructive: 0 62.8% 45%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 240 4% 16%;
+  --input: 240 4% 16%;
+  --ring: 240 4.9% 83.9%;
+  color-scheme: dark;
+}
 
-  /* Primary */
-  --color-primary: #b4c5ff;
-  --color-on-primary: #002a78;
-  --color-primary-container: #2563eb;
-  --color-on-primary-container: #eeefff;
-  --color-primary-fixed: #dbe1ff;
-  --color-primary-fixed-dim: #b4c5ff;
-  --color-on-primary-fixed: #00174b;
-  --color-on-primary-fixed-variant: #003ea8;
-  --color-inverse-primary: #0053db;
-  --color-primary-blue-dark: #1d4ed8;
-  --color-primary-blue-light: #dbeafe;
+@theme inline {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Secondary */
-  --color-secondary: #d2bbff;
-  --color-on-secondary: #3f008e;
-  --color-secondary-container: #6001d1;
-  --color-on-secondary-container: #c9aeff;
-  --color-secondary-fixed: #eaddff;
-  --color-secondary-fixed-dim: #d2bbff;
-  --color-on-secondary-fixed: #25005a;
-  --color-on-secondary-fixed-variant: #5a00c6;
-  --color-secondary-purple-light: #ede9fe;
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
 
-  /* Tertiary */
-  --color-tertiary: #ffb95f;
-  --color-on-tertiary: #472a00;
-  --color-tertiary-container: #996100;
-  --color-on-tertiary-container: #ffeedd;
-  --color-tertiary-fixed: #ffddb8;
-  --color-tertiary-fixed-dim: #ffb95f;
-  --color-on-tertiary-fixed: #2a1700;
-  --color-on-tertiary-fixed-variant: #653e00;
-  --color-gold-light: #fef3c7;
-
-  /* Error */
-  --color-error: #ffb4ab;
-  --color-on-error: #690005;
-  --color-error-container: #93000a;
-  --color-on-error-container: #ffdad6;
-
-  /* ---------- Colors: light content sections ---------- */
-  --color-content-bg: #ffffff;
-  --color-content-surface: #f8fafc;
-  --color-text-primary: #0f172a;
-  --color-text-secondary: #475569;
-  --color-text-muted: #94a3b8;
-  --color-border-subtle: #e2e8f0;
-
-  /* ---------- Colors: domains ---------- */
-  --color-domain-ai: #8b5cf6;
-  --color-domain-ai-bg: #f5f3ff;
-  --color-domain-ai-text: #6d28d9;
-  --color-domain-logistics: #3b82f6;
-  --color-domain-logistics-bg: #eff6ff;
-  --color-domain-logistics-text: #1d4ed8;
-  --color-domain-iot: #14b8a6;
-  --color-domain-iot-bg: #f0fdfa;
-  --color-domain-iot-text: #0f766e;
-  --color-domain-warehouse: #f97316;
-  --color-domain-warehouse-bg: #fff7ed;
-  --color-domain-warehouse-text: #c2410c;
-  --color-domain-adtech: #ec4899;
-  --color-domain-adtech-bg: #fdf2f8;
-  --color-domain-adtech-text: #be185d;
-  --color-domain-supplychain: #10b981;
-  --color-domain-supplychain-bg: #ecfdf5;
-  --color-domain-supplychain-text: #047857;
-  --color-domain-crm: #6366f1;
-  --color-domain-crm-bg: #eef2ff;
-  --color-domain-crm-text: #4338ca;
-  --color-domain-hrtech: #06b6d4;
-  --color-domain-hrtech-bg: #ecfeff;
-  --color-domain-hrtech-text: #0e7490;
-
-  /* ---------- Typography (size + line-height + weight) ---------- */
-  --text-display-hero: 36px;
-  --text-display-hero--line-height: 44px;
-  --text-display-hero--font-weight: 700;
-  --text-display-hero-mobile: 28px;
-  --text-display-hero-mobile--line-height: 36px;
-  --text-display-hero-mobile--font-weight: 700;
-  --text-headline-xl: 32px;
-  --text-headline-xl--line-height: 40px;
-  --text-headline-xl--font-weight: 700;
-  --text-headline-xl-mobile: 24px;
-  --text-headline-xl-mobile--line-height: 32px;
-  --text-headline-xl-mobile--font-weight: 700;
-  --text-headline-lg: 24px;
-  --text-headline-lg--line-height: 32px;
-  --text-headline-lg--font-weight: 700;
-  --text-headline-md: 18px;
-  --text-headline-md--line-height: 26px;
-  --text-headline-md--font-weight: 600;
-  --text-headline-sm: 16px;
-  --text-headline-sm--line-height: 24px;
-  --text-headline-sm--font-weight: 600;
-  --text-body-lg: 16px;
-  --text-body-lg--line-height: 26px;
-  --text-body-md: 14px;
-  --text-body-md--line-height: 22px;
-  --text-label-md: 12px;
-  --text-label-md--line-height: 16px;
-  --text-label-md--font-weight: 500;
-  --text-label-sm: 11px;
-  --text-label-sm--line-height: 14px;
-
-  /* ---------- Spacing ---------- */
-  --spacing-space-xs: 0.25rem;
-  --spacing-space-sm: 0.5rem;
-  --spacing-space-md: 1rem;
-  --spacing-space-lg: 1.5rem;
-  --spacing-space-xl: 2rem;
-  --spacing-space-2xl: 3rem;
-  --spacing-space-3xl: 6rem;
-  --spacing-gutter: 1.5rem;
-  --spacing-gutter-mobile: 1rem;
-  --spacing-margin: 2rem;
-  --spacing-margin-mobile: 1rem;
-
-  /* Radius: v4 defaults already match code.html (sm .25 / lg .5 / xl .75 / 2xl 1rem) */
-
-  /* ---------- Animations ---------- */
-  --animate-float: float 8s ease-in-out infinite;
-  --animate-pulse-glow: pulse-glow 2s ease-in-out infinite;
-  --animate-dash-flow: dash-flow 1.5s linear infinite;
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-2xs: 0 1px rgb(0 0 0 / 0.05);
 }
 
 @layer base {
-  html,
+  *,
+  ::before,
+  ::after {
+    border-color: hsl(var(--border));
+  }
+
+  html {
+    background-color: var(--c-bg);
+    overflow-x: hidden;
+    overflow-y: scroll;
+  }
+
   body {
     margin: 0;
     padding: 0;
-  }
-  html {
-    scroll-behavior: smooth;
-  }
-  body {
-    background-color: var(--color-background);
-    color: var(--color-on-surface);
-    overscroll-behavior: none;
+    background-color: var(--c-bg);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-  section[id] {
-    scroll-margin-top: 5rem; /* fixed header h-20 */
+
+  ::selection {
+    background: #8884;
   }
-  @media (max-width: 767px) {
-    section[id] {
-      scroll-margin-top: 3.5rem; /* mobile header h-14 */
-    }
-  }
+
   button:not(:disabled),
   [role='button'] {
-    cursor: pointer; /* v4 removed the default pointer cursor */
+    cursor: pointer;
   }
 }
 
-/* Material Symbols: keep icon glyphs from inheriting text metrics */
-.material-symbols-outlined {
-  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-  line-height: 1;
-  user-select: none;
+* {
+  scrollbar-color: var(--c-scrollbar) var(--c-bg);
 }
 
 ::-webkit-scrollbar {
-  display: none;
+  width: 6px;
+}
+::-webkit-scrollbar:horizontal {
+  height: 6px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: var(--c-bg);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--c-scrollbar);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--c-scrollbar-hover);
 }
 
-/* Mobile horizontal strips (HScroll, FilterBar): hide scrollbar + fade both edges */
-@utility no-scrollbar {
-  scrollbar-width: none;
-  &::-webkit-scrollbar {
-    display: none;
-  }
+/* View Transition for theme switch */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
-@utility mask-fade-x {
-  mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 9999;
+}
+.dark::view-transition-old(root) {
+  z-index: 9999;
+}
+.dark::view-transition-new(root) {
+  z-index: 1;
 }
 
 /* ==========================================================
-   Keyframes
+   Editorial Keycap & Inline Brand Chips (exact tuquet.com CSS)
    ========================================================== */
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
+.keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  flex-shrink: 0;
+  border-radius: 0.45rem;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+  box-shadow: 0 1px 2px rgb(28 25 23 / 0.06), inset 0 -1px 0 rgb(28 25 23 / 0.05);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 500;
+  line-height: 1;
+  color: hsl(var(--foreground));
+  transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 0 0 rgb(245 158 11 / 0.35); }
-  50% { box-shadow: 0 0 0 8px rgb(245 158 11 / 0), 0 0 24px rgb(245 158 11 / 0.45); }
+html.dark .keycap {
+  background: hsl(0 0% 8%);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.4), inset 0 -1px 0 rgb(255 255 255 / 0.05);
 }
 
-@keyframes dash-flow {
-  to { stroke-dashoffset: -20; }
+.inline-brand {
+  display: inline;
+  font-weight: 500;
+  vertical-align: baseline;
+  white-space: nowrap;
+  color: hsl(var(--foreground));
+  text-decoration: none;
+  border-bottom: none !important;
+  transition: opacity 0.15s ease;
 }
 
-@keyframes reveal {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
+.inline-brand:hover {
+  opacity: 0.72;
+}
+
+.inline-brand-icon {
+  display: inline-block;
+  position: relative;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-right: 0.32rem;
+  vertical-align: calc(0.38em - 0.5625rem);
+  border-radius: 0.3rem;
+  border: 1px solid rgb(0 0 0 / 0.1);
+  background: #fff;
+  padding: 1.5px;
+  overflow: hidden;
+  line-height: 0;
+}
+
+html.dark .inline-brand-icon {
+  border-color: rgb(255 255 255 / 0.14);
+}
+
+.inline-brand-icon.bleed {
+  padding: 0;
+  border-color: rgb(0 0 0 / 0.08);
+  background: transparent;
+}
+
+html.dark .inline-brand-icon.bleed {
+  border-color: rgb(255 255 255 / 0.1);
+}
+
+.inline-brand-icon.solid {
+  padding: 0;
+  border: none;
+  background: #18181b;
+  color: #fff;
+}
+
+html.dark .inline-brand-icon.solid {
+  background: #f4f4f5;
+  color: #09090b;
+}
+
+.inline-brand-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  margin: 0 !important;
+  display: block;
+}
+
+.inline-brand-icon svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+
+.inline-brand-icon.bleed img {
+  object-fit: cover;
 }
 
 /* ==========================================================
-   Shared interaction states (used by v-reveal & useFocus)
+   Prose & CV Typography (exact tuquet.com prose.css + markdown.css + cv/index.md)
    ========================================================== */
-.reveal-init {
-  opacity: 0;
-}
-.reveal-in {
-  animation: reveal 0.6s ease forwards;
+.prose {
+  --fg-light: #78716c;
+  --fg: #57534e;
+  --fg-deep: #292524;
+  --fg-deeper: #1c1917;
+  color: var(--fg);
+  max-width: var(--prose-max-width);
+  font-size: 1rem;
+  line-height: 1.75;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+html.dark .prose {
+  --fg-light: #888;
+  --fg: #bbb;
+  --fg-deep: #ddd;
+  --fg-deeper: #fff;
+}
+
+.prose a:not(.border):not([data-slot='button']):not([data-slot='badge']) {
+  color: var(--fg-deeper);
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(125, 125, 125, 0.3);
+  transition: border 0.3s ease-in-out;
+}
+
+.prose a:not(.border):not([data-slot='button']):not([data-slot='badge']):hover {
+  border-bottom: 1px solid var(--fg);
+}
+
+.prose strong {
+  color: var(--fg-deep);
+  font-weight: 600;
+}
+
+.prose h2 {
+  color: var(--fg-deep);
+  font-weight: 700;
+  font-size: 1.5em;
+  margin-top: 2em;
+  margin-bottom: 1em;
+  line-height: 1.3333333;
+}
+
+.prose h3 {
+  color: inherit;
+  font-weight: 600;
+  font-size: 1.25em;
+  margin-top: 1.6em;
+  margin-bottom: 0.6em;
+  line-height: 1.6;
+  opacity: 0.7;
+}
+
+.prose p {
+  margin-top: 1.25em;
+  margin-bottom: 1.25em;
+}
+
+.prose ul {
+  margin-top: 1.25em;
+  margin-bottom: 1.25em;
+  list-style-type: none;
+  padding-left: 0;
+}
+
+.prose li {
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+}
+
+.prose ul > li {
+  position: relative;
+  padding-left: 1.75em;
+}
+
+.prose ul > li::before {
+  content: '';
+  position: absolute;
+  background-color: #d1d5db;
+  border-radius: 50%;
+  width: 0.375em;
+  height: 0.375em;
+  top: calc(0.875em - 0.1875em);
+  left: 0.25em;
+}
+
+html.dark .prose ul > li::before {
+  background-color: #52525b;
+}
+
+.prose h2 + *,
+.prose h3 + * {
+  margin-top: 0;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose > :last-child {
+  margin-bottom: 0;
+}
+
+.prose table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-collapse: collapse;
+  table-layout: auto;
+  text-align: left;
+  margin-top: 2em;
+  margin-bottom: 2em;
+  font-size: 0.875em;
+  line-height: 1.7142857;
+}
+
+.prose thead {
+  color: var(--fg-deep);
+  font-weight: 600;
+  border-bottom-width: 1px;
+  border-bottom-color: #8882;
+}
+
+.prose thead th {
+  vertical-align: bottom;
+  padding-right: 0.5714286em;
+  padding-bottom: 0.5714286em;
+  padding-left: 0.5714286em;
+  white-space: normal;
+  min-width: 120px;
+}
+
+.prose tbody tr {
+  border-bottom-width: 1px;
+  border-bottom-color: #8882;
+}
+
+.prose tbody tr:last-child {
+  border-bottom-width: 0;
+}
+
+.prose tbody td {
+  vertical-align: top;
+  padding-top: 0.5714286em;
+  padding-right: 0.5714286em;
+  padding-bottom: 0.5714286em;
+  padding-left: 0.5714286em;
+  white-space: normal;
+  min-width: 120px;
+}
+
+.prose thead th:first-child,
+.prose tbody td:first-child {
+  padding-left: 0;
+}
+
+.prose thead th:last-child,
+.prose tbody td:last-child {
+  padding-right: 0;
+}
+
+/* CV page specific overrides matching tuquet-ref/pages/cv/index.md */
+.cv-page .prose h3.cv-entry-head {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  opacity: 1;
+  color: var(--fg-deep);
+}
+
+.cv-page .prose h3.cv-entry-head .cv-entry-meta {
+  font-weight: 400;
+  font-size: 0.9em;
+  opacity: 0.72;
+}
+
+.cv-page .prose h3.cv-entry-head .cv-entry-meta a {
+  font-weight: 400;
+}
+
+.cv-page .prose h3.cv-entry-head .cv-entry-date {
+  font-weight: 400;
+  font-size: 0.85em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  opacity: 0.7;
+}
+
+@media (min-width: 640px) {
+  .cv-page .prose table {
+    display: table;
+    width: 100%;
   }
-  .reveal-init {
-    opacity: 1;
+
+  .cv-page .prose table th,
+  .cv-page .prose table td {
+    min-width: auto;
   }
-  .reveal-in,
-  .animate-pulse-glow,
-  .animate-dash-flow,
-  .animate-float {
-    animation: none;
+
+  .cv-page .prose table th:first-child,
+  .cv-page .prose table td:first-child {
+    white-space: nowrap;
+  }
+}
+
+/* ==========================================================
+   CV A4 Print Stylesheet (exact tuquet.com print editorial layout)
+   ========================================================== */
+@media print {
+  @page {
+    size: A4;
+    margin: 11mm 13mm 13mm 13mm;
+  }
+
+  html,
+  body,
+  html.dark,
+  html.dark body {
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif !important;
+    background: #fff !important;
+    color: #27272a !important;
+    overflow: visible !important;
+    height: auto !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  main:has(.cv-page) {
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  .cv-page .prose {
+    --fg-light: #52525b;
+    --fg: #27272a;
+    --fg-deep: #09090b;
+    --fg-deeper: #09090b;
+    max-width: 100% !important;
+    font-size: 9.35px !important;
+    line-height: 1.37 !important;
+    color: #27272a !important;
+  }
+
+  .cv-page .cv-header {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid #d4d4d8 !important;
+    border-radius: 0 !important;
+    padding: 0 0 10px !important;
+    margin-bottom: 14px !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cv-page .cv-header-top {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    margin-bottom: 0 !important;
+  }
+
+  .cv-page .cv-name {
+    font-size: 25px !important;
+    font-weight: 700 !important;
+    line-height: 1.1 !important;
+    letter-spacing: -0.03em !important;
+    color: #09090b !important;
+  }
+
+  .cv-page .cv-role-badges {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 4.5px !important;
+  }
+
+  .cv-page .cv-role-badge {
+    font-size: 7.9px !important;
+    font-weight: 500 !important;
+    color: #3f3f46 !important;
+    background: transparent !important;
+    border: 1px solid #d4d4d8 !important;
+    border-radius: 4px !important;
+    padding: 2px 6.5px !important;
+    white-space: nowrap;
+  }
+
+  .cv-page .cv-contact-grid {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 2px 14px !important;
+    margin-top: 7px !important;
+    padding-top: 0 !important;
+    border-top: none !important;
+    font-size: 8.8px !important;
+    line-height: 1.38 !important;
+    color: #18181b !important;
+  }
+
+  .cv-page .cv-contact-grid strong {
+    color: #71717a !important;
+    font-weight: 500 !important;
+  }
+
+  .cv-page .prose h2 {
+    font-size: 11.4px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.015em !important;
+    color: #09090b !important;
+    margin-top: 11.5px !important;
+    margin-bottom: 4.5px !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .cv-page .prose h3.cv-entry-head {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: baseline !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    margin-top: 8px !important;
+    margin-bottom: 2px !important;
+    opacity: 1 !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .cv-page .prose h2 + h3.cv-entry-head {
+    margin-top: 3px !important;
+  }
+
+  .cv-page .prose h3.cv-entry-head .cv-entry-title {
+    font-size: 9.95px !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em !important;
+    color: #09090b !important;
+    line-height: 1.3 !important;
+  }
+
+  .cv-page .prose h3.cv-entry-head .cv-entry-meta,
+  .cv-page .prose h3.cv-entry-head .cv-entry-meta a {
+    font-size: 8.9px !important;
+    font-weight: 400 !important;
+    color: #52525b !important;
+    opacity: 1 !important;
+  }
+
+  .cv-page .prose h3.cv-entry-head .cv-entry-date {
+    font-size: 8.5px !important;
+    font-weight: 500 !important;
+    color: #71717a !important;
+    font-variant-numeric: tabular-nums !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    opacity: 1 !important;
+  }
+
+  .cv-page .prose ul {
+    list-style-type: disc !important;
+    padding-left: 13px !important;
+    margin-top: 1.5px !important;
+    margin-bottom: 3.5px !important;
+  }
+
+  .cv-page .prose ul > li {
+    padding-left: 1.5px !important;
+    margin-top: 0.9px !important;
+    margin-bottom: 0.9px !important;
+    color: #27272a !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cv-page .prose ul > li::marker {
+    color: #a1a1aa !important;
+  }
+
+  .cv-page .prose ul > li::before {
+    display: none !important;
+  }
+
+  .cv-page .prose table {
+    display: table !important;
+    width: 100% !important;
+    margin-top: 0 !important;
+    margin-bottom: 2px !important;
+    font-size: 8.85px !important;
+    line-height: 1.39 !important;
+    border-collapse: collapse !important;
+    border: none !important;
+  }
+
+  .cv-page .prose table th,
+  .cv-page .prose table td {
+    min-width: auto !important;
+    padding: 3.3px 10px 3.3px 0 !important;
+    vertical-align: top !important;
+    border: none !important;
+    text-align: left !important;
+  }
+
+  .cv-page .prose table th:last-child,
+  .cv-page .prose table td:last-child {
+    padding-right: 0 !important;
+  }
+
+  .cv-page .prose thead th {
+    background: transparent !important;
+    color: #52525b !important;
+    font-size: 8px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.02em !important;
+    border-bottom: 1px solid #d4d4d8 !important;
+    padding-top: 2px !important;
+    padding-bottom: 4px !important;
+  }
+
+  .cv-page .prose tbody tr td {
+    border-bottom: 1px solid #e4e4e7 !important;
+    color: #27272a !important;
+  }
+
+  .cv-page .prose tbody tr td:first-child {
+    color: #52525b !important;
+    font-weight: 500 !important;
+  }
+
+  .cv-page .prose a {
+    color: #18181b !important;
+    border-bottom: none !important;
+    text-decoration: none !important;
   }
 }
