@@ -76,7 +76,7 @@ const deliverableKit = cvMeta.deliverableKit
           <p class="font-mono-label text-[12px] uppercase tracking-wider text-pine">
             {{ t('transition.eyebrow') }}
           </p>
-          <blockquote class="font-display text-[26px] leading-[34px] sm:text-[34px] sm:leading-[42px] font-semibold text-ink tracking-tight">
+          <blockquote class="font-display text-[20px] leading-[28px] sm:text-[25px] sm:leading-[34px] font-semibold text-ink tracking-[-0.02em]">
             {{ fill(cv.narrative.transition.quote, { n: careerYears() }) }}
           </blockquote>
           <p class="text-[15px] leading-relaxed text-ink-secondary max-w-[58ch]">
@@ -94,7 +94,7 @@ const deliverableKit = cvMeta.deliverableKit
             <dt class="order-2 font-mono-label text-[11px] text-ink-muted mt-1 leading-tight">
               {{ t(`transition.stats.${stat.key}`) }}
             </dt>
-            <dd class="order-1 font-display text-[28px] leading-none font-semibold text-ink">
+            <dd class="order-1 font-display text-[24px] leading-none font-semibold text-ink">
               {{ stat.value }}
             </dd>
           </div>
@@ -105,7 +105,7 @@ const deliverableKit = cvMeta.deliverableKit
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         <!-- Left: Unified Chronological Career Timeline -->
         <div class="lg:col-span-7 flex flex-col gap-5">
-          <h2 class="font-display text-[24px] font-semibold text-ink">
+          <h2 class="font-display text-[20px] font-semibold tracking-[-0.015em] text-ink">
             {{ t('career.timelineHeading') }}
           </h2>
 
@@ -144,7 +144,7 @@ const deliverableKit = cvMeta.deliverableKit
         <!-- Right: Typographic Capability Index (No clunky progress bars!) -->
         <div class="lg:col-span-5 flex flex-col gap-5 lg:sticky lg:top-24">
           <div>
-            <h2 class="font-display text-[24px] font-semibold text-ink">
+            <h2 class="font-display text-[20px] font-semibold tracking-[-0.015em] text-ink">
               {{ t('career.skillsHeading') }}
             </h2>
             <p class="font-mono-label text-[12px] text-ink-muted mt-1">

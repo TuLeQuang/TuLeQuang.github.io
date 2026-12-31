@@ -7,7 +7,7 @@
    ========================================================== */
 @theme {
   /* Fonts (Full Vietnamese diacritic support) */
-  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-display: 'Plus Jakarta Sans', 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -116,20 +116,20 @@
   --color-domain-hrtech-text: #45381e;
 
   /* ---------- Typography Scale ---------- */
-  --text-display-hero: 56px;
-  --text-display-hero--line-height: 62px;
-  --text-display-hero--font-weight: 600;
-  --text-display-hero-mobile: 36px;
-  --text-display-hero-mobile--line-height: 42px;
-  --text-display-hero-mobile--font-weight: 600;
-  --text-headline-xl: 36px;
-  --text-headline-xl--line-height: 42px;
+  --text-display-hero: 44px;
+  --text-display-hero--line-height: 50px;
+  --text-display-hero--font-weight: 700;
+  --text-display-hero-mobile: 30px;
+  --text-display-hero-mobile--line-height: 36px;
+  --text-display-hero-mobile--font-weight: 700;
+  --text-headline-xl: 28px;
+  --text-headline-xl--line-height: 35px;
   --text-headline-xl--font-weight: 600;
-  --text-headline-xl-mobile: 26px;
-  --text-headline-xl-mobile--line-height: 32px;
+  --text-headline-xl-mobile: 22px;
+  --text-headline-xl-mobile--line-height: 28px;
   --text-headline-xl-mobile--font-weight: 600;
-  --text-headline-lg: 22px;
-  --text-headline-lg--line-height: 28px;
+  --text-headline-lg: 19px;
+  --text-headline-lg--line-height: 25px;
   --text-headline-lg--font-weight: 600;
   --text-headline-md: 18px;
   --text-headline-md--line-height: 26px;

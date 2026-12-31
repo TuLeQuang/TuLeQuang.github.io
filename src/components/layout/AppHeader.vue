@@ -49,7 +49,7 @@ const crumbs = computed(() => {
         href="#all-about-me"
         :aria-label="cv.profile.name"
       >
-        <span class="font-display text-lg md:text-[21px] font-semibold tracking-tight text-ink group-hover:text-pine transition-colors">
+        <span class="font-display text-[16px] md:text-[18px] font-bold tracking-[-0.02em] text-ink group-hover:text-pine transition-colors">
           {{ cv.profile.name }}
         </span>
         <span class="hidden sm:inline font-mono-label text-[12px] text-ink-muted">

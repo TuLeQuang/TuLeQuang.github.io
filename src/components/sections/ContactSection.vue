@@ -39,7 +39,7 @@ const socials = socialLinks.filter(link => link.url)
         <!-- Identity & Objective -->
         <div v-reveal class="p-6 border-r border-b border-obsidian-border flex flex-col justify-between gap-4">
           <div>
-            <h3 class="font-display text-[22px] font-semibold text-white">{{ cv.profile.name }}</h3>
+            <h3 class="font-display text-[19px] font-semibold tracking-[-0.015em] text-white">{{ cv.profile.name }}</h3>
             <p class="font-mono-label text-[12px] text-obsidian-accent mt-1">
               {{ cv.profile.role }} → {{ cv.profile.targetRole }}
             </p>

@@ -40,7 +40,7 @@ const heading = 'font-mono-label text-[11px] text-ink-muted uppercase tracking-w
           <DomainBadge :domain="project.domain" />
           <AwardBadge v-if="project.achievementId" :achievement-id="project.achievementId" />
         </div>
-        <h3 class="font-display text-[22px] font-semibold text-ink leading-snug">{{ title }}</h3>
+        <h3 class="font-display text-[19px] font-semibold tracking-[-0.015em] text-ink leading-snug">{{ title }}</h3>
         <div class="flex flex-wrap items-center gap-2 font-mono-label text-[12px]">
           <span class="px-2.5 py-0.5 font-medium" :class="roleStyles[project.role]">
             {{ cv.roles[project.role] }} · {{ t('common.team', { n: project.teamSize }) }}

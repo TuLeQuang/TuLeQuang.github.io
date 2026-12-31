@@ -33,7 +33,7 @@ const projects = resumeData.personalProjects
             <span class="text-obsidian-muted">{{ project.period }}</span>
           </div>
 
-          <h2 class="font-display text-[30px] leading-[36px] sm:text-[38px] sm:leading-[44px] font-semibold text-white tracking-tight">
+          <h2 class="font-display text-[26px] leading-[32px] sm:text-[30px] sm:leading-[37px] font-bold text-white tracking-[-0.025em]">
             {{ cv.personalProjects[project.slug]?.title }}
           </h2>
 

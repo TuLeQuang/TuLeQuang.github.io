@@ -270,7 +270,7 @@ const resetAll = (): void => {
               <AwardBadge v-if="project.achievementId" :achievement-id="project.achievementId" />
             </div>
 
-            <h3 class="font-display text-[20px] leading-snug font-semibold text-ink mt-0.5">
+            <h3 class="font-display text-[18px] leading-snug font-semibold tracking-[-0.015em] text-ink mt-0.5">
               {{ cv.projects[project.slug]?.title }}
             </h3>
 

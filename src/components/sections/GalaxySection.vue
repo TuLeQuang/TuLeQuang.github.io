@@ -34,7 +34,7 @@ const baYrs = computed(() => baYears())
             <span>{{ cv.profile.location }}</span>
           </p>
 
-          <h1 class="font-display text-[36px] leading-[41px] sm:text-[50px] sm:leading-[55px] lg:text-[60px] lg:leading-[64px] font-semibold tracking-[-0.025em] text-ink">
+          <h1 class="font-display text-[30px] leading-[36px] sm:text-[38px] sm:leading-[45px] lg:text-[44px] lg:leading-[51px] font-bold tracking-[-0.03em] text-ink">
             {{ t('profile.heroLine1') }}<br />
             <span class="text-pine">{{ t('profile.heroLine2') }}</span><br />
             {{ t('profile.heroLine3') }}
@@ -89,7 +89,7 @@ const baYrs = computed(() => baYears())
               class="w-[72px] h-[72px] object-cover border border-rule bg-ivory-muted shrink-0"
             />
             <div class="min-w-0">
-              <p class="font-display text-[21px] font-semibold text-ink leading-snug">{{ cv.profile.name }}</p>
+              <p class="font-display text-[19px] font-semibold tracking-[-0.015em] text-ink leading-snug">{{ cv.profile.name }}</p>
               <p class="font-mono-label text-[12px] text-ink-muted mt-0.5">
                 {{ devYrs }}+ {{ t('transition.stats.devYears') }} · {{ baYrs }}+ {{ t('transition.stats.baYears') }}
               </p>
@@ -136,7 +136,7 @@ const baYrs = computed(() => baYears())
       <!-- CV Credentials Ledger: Education (Degree & GPA) · Work Experience · Awards & Recognition -->
       <div class="pt-10 md:pt-12">
         <div class="flex flex-wrap items-baseline justify-between gap-2 mb-5">
-          <h2 class="font-display text-[22px] md:text-[26px] font-semibold text-ink">
+          <h2 class="font-display text-[19px] md:text-[22px] font-semibold tracking-[-0.02em] text-ink">
             {{ t('profile.credentialsHeading') }}
           </h2>
           <p class="font-mono-label text-[12px] text-ink-muted">

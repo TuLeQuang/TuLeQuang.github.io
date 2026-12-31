@@ -1,7 +1,7 @@
 /**
  * Generates a standalone, bilingual (VI / EN), print-ready A4 HTML CV directly from CvData (content/cv.md),
  * harmonized with the "Dual-Lens Monograph" visual identity of the main portfolio:
- * Gallery Ivory chrome, Playfair Display + Be Vietnam Pro + IBM Plex Mono typography,
+ * Gallery Ivory chrome, Plus Jakarta Sans + Be Vietnam Pro + IBM Plex Mono typography,
  * Forest Pine (#1B4332) BA lens, Burnt Sienna (#A63D1F) Fullstack Tech lens,
  * Ochre (#8C5A10) honors, and an Obsidian Ink flagship band for SRS-Platform.
  *
@@ -548,7 +548,7 @@ export function renderHtmlCv(data: CvData): string {
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
   <style>
@@ -574,7 +574,7 @@ export function renderHtmlCv(data: CvData): string {
       --ochre: #8c5a10;
       --ochre-soft: #fbf5e6;
       --ochre-border: #eadab0;
-      --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-display: 'Plus Jakarta Sans', 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     }
@@ -625,9 +625,9 @@ export function renderHtmlCv(data: CvData): string {
     }
     .brand-link {
       font-family: var(--font-display);
-      font-size: 19px;
-      font-weight: 600;
-      letter-spacing: -0.015em;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
       color: var(--ink);
       text-decoration: none;
       white-space: nowrap;
@@ -758,11 +758,11 @@ export function renderHtmlCv(data: CvData): string {
     .cv-name {
       margin: 0 0 8px;
       font-family: var(--font-display);
-      font-size: 32px;
-      font-weight: 600;
+      font-size: 26px;
+      font-weight: 700;
       color: var(--ink);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
     }
     .cv-summary-block {
       margin: 0 0 14px;
@@ -877,10 +877,10 @@ export function renderHtmlCv(data: CvData): string {
       margin: 0 0 12px;
       padding-bottom: 5px;
       font-family: var(--font-display);
-      font-size: 17px;
-      font-weight: 600;
+      font-size: 15.5px;
+      font-weight: 700;
       color: var(--ink);
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
       border-bottom: 1.5px solid var(--rule-strong);
     }
 
@@ -1023,10 +1023,11 @@ export function renderHtmlCv(data: CvData): string {
     .flagship-title {
       margin: 0;
       font-family: var(--font-display);
-      font-size: 19px;
-      font-weight: 600;
+      font-size: 17px;
+      font-weight: 700;
       color: #ffffff;
-      line-height: 1.2;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
     }
     .flagship-tagline {
       font-size: 12.5px;
