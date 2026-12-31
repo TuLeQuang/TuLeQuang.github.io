@@ -45,7 +45,17 @@ const projects = resumeData.personalProjects
             {{ cv.personalProjects[project.slug]?.summary }}
           </p>
 
-          <div class="flex flex-wrap items-center gap-3 pt-1">
+          <div class="flex flex-wrap gap-1.5">
+            <span
+              v-for="tech in project.technologies"
+              :key="tech"
+              class="px-2.5 py-1 border border-obsidian-border bg-obsidian-card font-mono-label text-[12px] text-obsidian-text/80"
+            >
+              {{ tech }}
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-3 pt-2">
             <a
               :href="project.url"
               target="_blank"
@@ -56,22 +66,26 @@ const projects = resumeData.personalProjects
               <span class="material-symbols-outlined text-[17px]" aria-hidden="true">arrow_outward</span>
             </a>
 
-            <div class="flex flex-wrap gap-1.5">
-              <span
-                v-for="tech in project.technologies"
-                :key="tech"
-                class="px-2.5 py-1 border border-obsidian-border bg-obsidian-card font-mono-label text-[12px] text-obsidian-muted"
-              >
-                {{ tech }}
+            <a
+              :href="project.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group inline-flex items-center gap-2 font-mono-label text-[13px] text-obsidian-text/80 hover:text-obsidian-accent transition-colors"
+            >
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" aria-hidden="true" />
+              <span class="border-b border-obsidian-border group-hover:border-obsidian-accent pb-0.5 transition-colors">
+                {{ project.url.replace(/^https?:\/\//, '').replace(/\/$/, '') }}
               </span>
-            </div>
+            </a>
           </div>
         </div>
 
         <!-- Right: Compact Scannable Highlights -->
-        <div class="lg:col-span-5 border-t border-obsidian-border">
-          <h3 class="sr-only">{{ t('personalProjects.highlights') }}</h3>
-          <ul class="divide-y divide-obsidian-border">
+        <div class="lg:col-span-5">
+          <h3 class="font-mono-label text-[12px] uppercase tracking-wider text-obsidian-muted pb-3">
+            {{ t('personalProjects.highlights') }}
+          </h3>
+          <ul class="border-y border-obsidian-border divide-y divide-obsidian-border">
             <li
               v-for="(item, idx) in cv.personalProjects[project.slug]?.highlights ?? []"
               :key="idx"
@@ -83,15 +97,6 @@ const projects = resumeData.personalProjects
               <span>{{ item }}</span>
             </li>
           </ul>
-          <a
-            :href="project.url"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="mt-3 inline-flex items-center gap-1.5 font-mono-label text-[12px] text-obsidian-muted hover:text-obsidian-accent underline underline-offset-4 transition-colors"
-          >
-            <span>{{ project.url.replace(/^https?:\/\//, '').replace(/\/$/, '') }}</span>
-            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_outward</span>
-          </a>
         </div>
       </article>
     </div>
